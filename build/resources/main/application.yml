@@ -1,0 +1,12 @@
+server:
+  port: 8081
+
+
+# application.yml
+management:
+  endpoints:
+    web:
+      exposure:
+        include: beans
+
+# http://localhost:8081/actuator/beans
