@@ -1,6 +1,11 @@
 server:
   port: 8081
 
+spring:
+  cache:
+    type: caffeine
+    caffeine:
+      spec: "maximumSize=500,expireAfterWrite=60s"
 
 # application.yml
 management:
