@@ -1,8 +1,8 @@
 package com.easy.javaarchitecturelearning.controller;
 
-import com.easy.javaarchitecturelearning.case1.Order;
-import com.easy.javaarchitecturelearning.case1.OrderProcessTemplate;
-import com.easy.javaarchitecturelearning.case1.OrderProcessorFactory;
+import com.easy.javaarchitecturelearning.java_version.demo.case1.Order;
+import com.easy.javaarchitecturelearning.java_version.demo.case1.OrderProcessTemplate;
+import com.easy.javaarchitecturelearning.java_version.demo.case1.OrderProcessorFactory;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;

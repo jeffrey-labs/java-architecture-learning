@@ -39,16 +39,4 @@ public class RestTemplateConfig {
         return new RestTemplate();
     }
 
-
-
-//    @Bean
-//    public WebClient webClient() {
-//        return WebClient.builder()
-//                .clientConnector(new ReactorClientHttpConnector(
-//                        HttpClient.create()
-//                                .option(ChannelOption.CONNECT_TIMEOUT_MILLIS, 3000)
-//                                .responseTimeout(Duration.ofSeconds(10))
-//                ))
-//                .build();
-//    }
 }
