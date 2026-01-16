@@ -58,7 +58,45 @@ public class JavaCollectionLeanring {
 
         System.out.println(hashMap);
 
+
+        /***
+         *Collection:
+         *      List
+         *          ArrayList
+         *          LinkedList
+         *          linkedArrayList
+         *      Set
+         *          HashSet
+         *          LinkedHashSet
+         *      Queue
+         *
+         *Map
+         *   HashMap
+         *   LinkedHashMap
+         *
+         * */
+
+        LinkedHashMap<String,String> linkedHashMap = new LinkedHashMap<>();
+        linkedHashMap.put("1001","this is question");
+        linkedHashMap.put("1002","this is question");
+        System.out.println(linkedHashMap);
+
+        LinkedHashSet linkedHashSet = new LinkedHashSet<>();
+        linkedHashSet.add(111);
+        linkedHashSet.add(111);
+        linkedHashSet.addLast(222);
+        System.out.println(linkedHashSet);
+
+
+        ArrayList<String> arrayList  = new ArrayList<>();
+        ArrayList<Student> astudenList  = new ArrayList<>();
+
+        LinkedList<String> linkedList  = new LinkedList<>();
+        LinkedList<Student> studentLinkedList = new LinkedList<>();
+
+
 //        HashMap hashMap= new HashMap();
+
     }
 }
 
