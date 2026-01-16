@@ -264,6 +264,16 @@ public class JavaLearning {
 
         var result_name = target.stream().sorted(Comparator.comparing(Person::getName).reversed()).toList();
         System.out.println(result_name);
+
+
+
+        /***
+         * Collections
+         * 集合框架学习 List ，Set， Map
+         * */
+        HashMap<Integer, String> map  =  new HashMap();
+        map.put(1,"ceshi");
+        System.out.println(map);
     }
 }
 
