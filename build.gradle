@@ -7,11 +7,13 @@ plugins {
 group = 'com.easy'
 version = '0.0.1-SNAPSHOT'
 description = 'java-architecture-learning'
+//sourceCompatibility = JavaLanguageVersion.of(21) // 根据你的 JDK 版本调整（如 17、21）
 
 java {
     toolchain {
         languageVersion = JavaLanguageVersion.of(21)
     }
+    sourceCompatibility = JavaLanguageVersion.of(21)
 }
 
 //字符串模版配置

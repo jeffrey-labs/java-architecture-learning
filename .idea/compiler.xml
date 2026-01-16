@@ -15,5 +15,10 @@
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_STRING" value="-parameters" />
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="com.easy.java-architecture-learning.main" options="-parameters --enable-preview" />
+      <module name="com.easy.java-architecture-learning.test" options="-parameters --enable-preview" />
+      <module name="java-architecture-learning" options="-parameters --enable-preview" />
+    </option>
   </component>
 </project>
