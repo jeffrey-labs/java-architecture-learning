@@ -1,16 +1,20 @@
 package com.easy.javaarchitecturelearning.interview;
 
+import tools.jackson.databind.ObjectMapper;
+
 import java.util.*;
 
 public class JavaCollectionsLesson {
 
     public static void main(String[] args) {
 
+        ObjectMapper objectMapper  = new ObjectMapper();
+
         JavaCollectionsLesson jc = new JavaCollectionsLesson();
 
         var result  = jc.learnHashset();
 
-        System.out.println("HashSet: "+ result);
+        System.out.println("HashSet: "+ objectMapper.writeValueAsString(jc.learnArrayList()));
 
         System.out.println("linkedHashSet: " + jc.learnLinkedHashSet());
 
@@ -59,8 +63,6 @@ public class JavaCollectionsLesson {
         return linkedHashMap;
     }
 
-
-
     /**
      *
      * **********************************************************Java List集合学习 ******************************************************************************
@@ -94,8 +96,6 @@ public class JavaCollectionsLesson {
         return linkedList;
 
     }
-
-
     /**
      *
      * **********************************************************Java Set集合学习 ******************************************************************************
@@ -114,7 +114,6 @@ public class JavaCollectionsLesson {
         hashSet.addAll(List.of("gemini3","claude","deepseek","Qwen","openai","grok","minimax","glm","zhipu","manus"));
         return hashSet;
     }
-
     /**
      * LinkedHashSet 有序
      * */
@@ -128,7 +127,6 @@ public class JavaCollectionsLesson {
         linkedHashSet.reversed();
         return linkedHashSet;
     }
-
     /**
      * treeSet 排序： 可排序（按元素的自然规则排序，如 a-z、1-9）。
      * */
