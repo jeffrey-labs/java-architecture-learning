@@ -18,7 +18,7 @@ public class JavaCollectionsLesson {
 
         System.out.println("linkedHashSet: " + jc.learnLinkedHashSet());
 
-        System.out.println("treeSet: "+ jc.learnTreeSet());
+        System.out.println("treeSet》〉》〉》: "+ jc.learnTreeSet());
 
         System.out.println("arrayList: "+ jc.learnArrayList());
 
@@ -48,7 +48,12 @@ public class JavaCollectionsLesson {
 
     public TreeMap<String,String> learnTreeMap(){
         TreeMap<String,String> treeMap = new TreeMap<>();
-        treeMap.putAll(Map.of("python构建工具","conda,uv,pip","python常用版本","python3.11, python3.13"));
+        treeMap.putAll(Map.of("python构建工具","conda,uv,pip","python常用版本","python3.11, python3.13"
+//                "python常用版本","python3.11, python3.13"
+//        ,"python常用版本","python3.11, python3.13"
+//        ,"python常用版本","python3.11, python3.13"
+//        ,"python常用版本","python3.11, python3.13"
+        ));
 //        treeMap.subMap("python构建工具","python常用版本");
         return treeMap;
     }
@@ -133,6 +138,10 @@ public class JavaCollectionsLesson {
     public TreeSet<String> learnTreeSet(){
         TreeSet<String> treeSet = new TreeSet<>();
         treeSet.add("milvus");
+        treeSet.add("faiss");
+        treeSet.add("faiss");
+        treeSet.add("faiss");
+        treeSet.add("faiss");
         treeSet.add("faiss");
         treeSet.add("chroma");
         treeSet.add("postgresql");
