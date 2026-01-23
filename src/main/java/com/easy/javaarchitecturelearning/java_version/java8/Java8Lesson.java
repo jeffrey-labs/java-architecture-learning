@@ -33,6 +33,7 @@ public class Java8Lesson {
         Java8Lesson java8Lesson  = new Java8Lesson();
         Java8Test java8Test  = new Java8Test();
         Thread process_thread = new Thread(runnable,"test runnable -----------");
+        System.out.println(process_thread.getState());
         process_thread.start(); //调用两次 抛IllegalThreadStateException
         System.out.println("start state ->>>>>" + process_thread.getState());
         process_thread.run();
@@ -56,8 +57,15 @@ public class Java8Lesson {
         AtomicInteger i  = new AtomicInteger();
         ScheduledExecutorService schedulPool = Executors.newScheduledThreadPool(1);
         schedulPool.scheduleAtFixedRate(() -> {
-            System.out.println("test scheduleExecutorServicePool count: " +  i.getAndIncrement());
-        }, 1, 1, TimeUnit.SECONDS);
+            System.out.println("test scheduleAtFixedRate count: " +  i.getAndIncrement());
+        }, 1, 100, TimeUnit.SECONDS); //上一次执行的开始时间+固定频率 有追赶的任务
+
+
+
+        ScheduledExecutorService customizedPools = Executors.newScheduledThreadPool(1);
+        customizedPools.scheduleWithFixedDelay(() -> {
+            System.out.println("test scheduleWithFixedDelay count: " +  i.getAndIncrement());
+        }, 1, 100, TimeUnit.SECONDS); //上一次任务的结束时间+ 固定的执行 无追赶
 
     }
 
