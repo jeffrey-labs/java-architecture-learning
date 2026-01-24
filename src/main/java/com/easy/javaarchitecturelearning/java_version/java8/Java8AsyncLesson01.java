@@ -13,7 +13,7 @@ import java.util.concurrent.Executors;
  *
  *
  * */
-public class Java8AsyncLesson {
+public class Java8AsyncLesson01 {
 
     // 自定义线程池（实战推荐，核心参数根据业务调整）
     private static final ExecutorService CUSTOM_POOL = Executors.newFixedThreadPool(5);

@@ -24,12 +24,14 @@ public class Java8AsyncLesson02 {
         }, customized_pool);
 
 
-        future.thenAcceptAsync(result  -> {
-            System.out.println("异步任务结果： "+ result);
-        });
+//        future.thenAcceptAsync(result  -> {
+//            System.out.println("异步任务结果： "+ result);
+//        });
 
+        future.thenAccept( result -> {
+            System.out.println("result value: " + result);
+        });
         future.join();
         customized_pool.shutdown();
-
     }
 }
