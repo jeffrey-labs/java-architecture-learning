@@ -9,12 +9,14 @@ Java IO BIO NIO Netty：
         场景三 SpringCloud高性能代理
     微服务：SpringCloud： 网关 基于Http +Tomcat BIO  
     RPC Dubbo：网关  基于TCP+ Netty NIO 支持长连接，自定义二进制协议，调用延迟<5ms (Netty的ChannelPool可复用长连接 减少TCP三次握手协议)
+
 高并发场景需要考虑问题：
     微服务的应用并发数
     Tomcat的并发数
     数据库连接的并发数 IO请求
     网络带宽
     Nginx服务器并发数
+
     
     
     
