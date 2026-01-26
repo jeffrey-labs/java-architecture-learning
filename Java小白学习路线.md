@@ -14,6 +14,9 @@
    学习目标
       掌握计算机基础和 Java 核心语法，能独立编写1000 行以上的控制台小项目；
       理解 Java 的面向对象思想（OOP），这是 Java 的核心，也是后续框架学习的基础；
+         面向对象编程；编译执行java-> javac文件 
+         封装；继承；多态
+
       熟练使用 IDEA 开发工具，掌握 Debug、断点、代码重构等基础操作；
       能独立解决基础语法 bug，具备简单的逻辑编程能力。
       核心学习内容（按优先级排序）
@@ -21,14 +24,24 @@
    操作系统基础：Windows/Mac 的文件管理、命令行（cmd/terminal）常用命令（cd、dir、mkdir、javac、java 等）；
    计算机网络基础：IP、端口、HTTP/HTTPS、TCP/IP 的基本概念；
    数据结构入门：数组、链表、栈、队列的基本原理（不用手写，理解即可）。
-2. Java 核心环境与语法（20-25 天，核心中的核心）
-   Java 环境搭建：JDK 安装、环境变量配置（JAVA_HOME、Path、CLASSPATH）、JRE/JDK/JVM 的区别；
-   基础语法：变量、数据类型（基本 / 引用）、运算符、流程控制（if-else、for、while、switch、循环嵌套）；
-   数组与字符串：一维 / 二维数组、数组排序（冒泡、选择）、String/StringBuffer/StringBuilder 的使用与区别；
-   面向对象（OOP）：类与对象、构造方法、封装 / 继承 / 多态（三大特性）、抽象类、接口、内部类；
-   异常处理：异常体系（运行时 / 编译时异常）、try-catch-finally、throws/throw、自定义异常；
-   集合框架（基础）：Collection、List（ArrayList/LinkedList）、Set（HashSet/TreeSet）的使用与底层简单原理；
-   常用类库：Object、Date/Calendar/LocalDateTime、Math、包装类（Integer、Boolean 等）。
+   2. Java 核心环境与语法（20-25 天，核心中的核心）
+         基本数据类型： int/long/short/char/float/double/byte/boolean
+         引用类型：String，数组，集合； StringBuilder，StringBuffer
+   
+   Java锁机制：
+      Java 设计锁机制的根本目的，是解决多线程并发访问共享资源时的 “竞态条件” 问题，保证并发编程的原子性、可见性和有序性，避免数据错乱和程序行为异常
+      Java锁：1保持操作原子性 2保证内存可见性 3保证指令有序性
+
+   synchronized & ReentrantLock & ReadWriteLock & StampedLock & 分布式锁：
+      
+   
+         Java 环境搭建：JDK 安装、环境变量配置（JAVA_HOME、Path、CLASSPATH）、JRE/JDK/JVM 的区别；
+         基础语法：变量、数据类型（基本 / 引用）、运算符、流程控制（if-else、for、while、switch、循环嵌套）；
+         数组与字符串：一维 / 二维数组、数组排序（冒泡、选择）、String/StringBuffer/StringBuilder 的使用与区别；
+         面向对象（OOP）：类与对象、构造方法、封装 / 继承 / 多态（三大特性）、抽象类、接口、内部类；
+         异常处理：异常体系（运行时 / 编译时异常）、try-catch-finally、throws/throw、自定义异常；
+         集合框架（基础）：Collection、List（ArrayList/LinkedList）、Set（HashSet/TreeSet）的使用与底层简单原理；
+         常用类库：Object、Date/Calendar/LocalDateTime、Math、包装类（Integer、Boolean 等）。
 3. Java 高级基础（10-15 天，衔接后续进阶内容）
    泛型：泛型类、泛型方法、通配符，解决 “类型安全” 问题；
    反射：Class 类、获取类的信息、动态创建对象，理解 “框架的基石”；
