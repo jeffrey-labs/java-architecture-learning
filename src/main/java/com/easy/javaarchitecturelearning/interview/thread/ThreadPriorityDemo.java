@@ -1,5 +1,10 @@
 package com.easy.javaarchitecturelearning.interview.thread;
-
+/**
+ * Java线程优先级：
+ *  Java 线程支持设置优先级，范围为 1~10，默认优先级是 5（主线程），子线程继承父线程优先级
+ *  Java默认优先级5是主线程
+ *
+ * */
 public class ThreadPriorityDemo {
     public static void main(String[] args) {
         // 1. 查看主线程默认优先级
