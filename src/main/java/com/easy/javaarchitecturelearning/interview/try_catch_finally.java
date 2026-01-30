@@ -14,15 +14,15 @@ public class try_catch_finally {
 
         int i =0;
         ObjectMapper objectMapper  = new ObjectMapper();
-        try(BufferedReader bufferedReader = new FileReader("test.txt")){
-//            BufferedReader bufferedReader = new BufferedReader("");
-        }catch (InterruptedException ex){
-
-        } catch (FileNotFoundException e) {
-            throw new RuntimeException(e);
-        }  finally {
-
-        }
+//        try(BufferedReader bufferedReader = new FileReader("test.txt")){
+////            BufferedReader bufferedReader = new BufferedReader("");
+//        }catch (InterruptedException ex){
+//
+//        } catch (FileNotFoundException e) {
+//            throw new RuntimeException(e);
+//        }  finally {
+//
+//        }
 
 
     }
