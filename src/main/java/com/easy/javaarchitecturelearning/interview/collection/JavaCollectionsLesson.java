@@ -1,4 +1,4 @@
-package com.easy.javaarchitecturelearning.interview;
+package com.easy.javaarchitecturelearning.interview.collection;
 
 import tools.jackson.databind.ObjectMapper;
 

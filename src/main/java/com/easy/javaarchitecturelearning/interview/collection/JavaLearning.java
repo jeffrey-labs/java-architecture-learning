@@ -1,11 +1,9 @@
-package com.easy.javaarchitecturelearning.interview;
+package com.easy.javaarchitecturelearning.interview.collection;
 
 import lombok.Builder;
 import lombok.Data;
 
-import java.io.Console;
 import java.util.*;
-import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 /**

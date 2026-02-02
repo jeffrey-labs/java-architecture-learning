@@ -1,12 +1,7 @@
-package com.easy.javaarchitecturelearning.interview;
+package com.easy.javaarchitecturelearning.interview.try_catch_finally;
 
 import lombok.Data;
 import tools.jackson.databind.ObjectMapper;
-
-import java.io.BufferedReader;
-import java.io.FileNotFoundException;
-import java.io.FileReader;
-import java.io.IOException;
 
 public class try_catch_finally {
     public static void main(String[] args) {

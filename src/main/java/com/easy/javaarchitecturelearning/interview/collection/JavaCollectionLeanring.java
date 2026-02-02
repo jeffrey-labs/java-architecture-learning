@@ -1,14 +1,11 @@
-package com.easy.javaarchitecturelearning.interview;
+package com.easy.javaarchitecturelearning.interview.collection;
 
 
 import lombok.Builder;
 import tools.jackson.databind.ObjectMapper;
-import tools.jackson.databind.util.JSONPObject;
-import java.sql.SQLOutput;
+
 import java.util.*;
-import java.util.stream.Collectors;
 import java.util.stream.Stream;
-import static aQute.bnd.annotation.headers.Category.json;
 
 /**
  * Java集合框架：
