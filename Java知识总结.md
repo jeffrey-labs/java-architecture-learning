@@ -91,6 +91,43 @@ HTTP vs HTTPS vs WebSocket vs TCP
     数据库：
         oracle/mysql/mssql/redis/mongodb/couchbase/ignite/es/
         chroma/milvus/faiis
+    远程调用方式：
+        （httpclient）resttemplate/openfeign/webclient  http/ dubbo/motan/dangdang rpc rpc/  grpc
+    Message Queue：
+        kafka/rocketmq/rabbitmq/ibmq/confluent/activatemq/redis stream/aws sqs/
+    分布式事务/锁：
+        XP/2PC  ，AT ， TCC， SAGA， 事务消息 ， Seata AT/TCC
+        优先选择最终一致方案：除金融核心业务（如转账）外，绝大多数微服务场景可接受最终一致，优先选Seata AT 模式（零侵入）或RocketMQ 事务消息（解耦 + 事务一体化）；
+        高并发场景选 TCC：秒杀 / 库存扣减等性能敏感场景，优先选Seata TCC或Hmily，避免长事务锁；
+        长事务选 SAGA：订单履约 / 供应链协同等跨小时级流程，优先选Seata SAGA或DTM SAGA，支持状态机可视化编排；
+        分库分表场景选 ShardingSphere：避免额外部署事务中间件，利用 ShardingSphere 内置事务能力；
+        多语言场景选 DTM：Go/Python/Java 混合技术栈，DTM 的多语言支持与零依赖部署优势明显；
+        上云选托管版：阿里云 Seata / 腾讯云 DTM 等托管服务，减少运维成本，提供企业级 SLA。
+    分布式锁：
+        Redis/ Zookeeper
+    工作流：
+        JBPM/BPM/ Flowable/Activity 
+        Camunda/Activiti/ 
+        dify/n8n
+        apache airflow
+        temporal
+        Kissflow
+        Java 微服务复杂流程：优先选Flowable（轻量高性能）或Camunda（企业级特性）；
+        多语言 / SaaS 集成 / DevOps：优先选n8n（开源全能）或Apache Airflow（数据管道）；
+        业务团队快速落地 OA / 审批：优先选轻流 / 氚云（无代码 / 低代码）；
+        企业级复杂流程 / 合规要求高：优先选炎黄盈动 / Bonita（商业 BPM 平台）；
+        AI 应用 / 大模型流程：优先选Dify/Flowise（AI 工作流平台）。
+    规则引擎：
+        drools /  Easy Rules /  Drools + LiteFlow + Aviator
+    大数据库组件：
+        hadoop/flink/spark/clickhouse/kylin/mapreduce/ 
+    AI组件：
+        llama-index
+        LangChain/ LangGraph / 
+        chroma/milvus/faais/
+    
+        
+                
         
             
     
