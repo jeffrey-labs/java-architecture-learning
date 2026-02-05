@@ -3,12 +3,12 @@ package com.easy.javaarchitecturelearning.interview.try_catch_finally;
 import lombok.Data;
 import tools.jackson.databind.ObjectMapper;
 
-public class try_catch_finally {
+public class TryCatchFinally {
     public static void main(String[] args) {
 
 
-        int i =0;
-        ObjectMapper objectMapper  = new ObjectMapper();
+//        int i =0;
+//        ObjectMapper objectMapper  = new ObjectMapper();
 //        try(BufferedReader bufferedReader = new FileReader("test.txt")){
 ////            BufferedReader bufferedReader = new BufferedReader("");
 //        }catch (InterruptedException ex){
