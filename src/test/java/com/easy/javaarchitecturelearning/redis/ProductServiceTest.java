@@ -4,7 +4,7 @@ import com.easy.javaarchitecturelearning.redis.case1.ProductService;
 import jakarta.annotation.Resource;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
-//import javax.annotation.Resource;
+
 
 /****
  * Redis: 缓存穿透（空值缓存 + 布隆过滤器)
