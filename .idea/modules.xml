@@ -2,7 +2,6 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/modules/com.easy.java-architecture-learning.main.iml" filepath="$PROJECT_DIR$/.idea/modules/com.easy.java-architecture-learning.main.iml" />
       <module fileurl="file://$PROJECT_DIR$/java-architecture-gradle/java-architecture-gradle.iml" filepath="$PROJECT_DIR$/java-architecture-gradle/java-architecture-gradle.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/java-architecture-gradle.main.iml" filepath="$PROJECT_DIR$/.idea/modules/java-architecture-gradle.main.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/java-architecture-gradle.test.iml" filepath="$PROJECT_DIR$/.idea/modules/java-architecture-gradle.test.iml" />

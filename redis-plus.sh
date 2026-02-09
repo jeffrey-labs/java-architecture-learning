@@ -308,6 +308,31 @@ MONITOR
 
 
 
+#字符串 (String)	set/get/incr/decr/append	缓存用户信息、计数器、验证码
+#哈希 (Hash)	hset/hget/hmset/hgetall/hdel	存储对象（如用户信息、商品信息）
+#列表 (List)	lpush/rpush/lpop/rpop/lrange	消息队列、最新消息列表
+#集合 (Set)	sadd/smembers/sismember/sinter	去重、共同好友、抽奖
+#有序集合 (ZSet)	zadd/zrange/zscore/zrank	排行榜、延时任务
+
+
+#RDB：原理（定时快照）、触发方式（手动save/bgsave、自动触发）、优缺点、配置；
+#AOF：原理（记录写命令）、同步策略（always/everysec/no）、重写机制（bgrewriteaof）、优缺点；
+#RDB vs AOF：适用场景对比，混合持久化（Redis 4.0 + 支持）
+
+
+
+#主从复制：原理（全量同步 + 增量同步）、配置方式、数据同步流程；
+#哨兵（Sentinel）：作用（监控、自动故障切换、通知）、配置、哨兵集群部署；
+#Redis Cluster（集群）：核心原理（槽位分片、16384 个槽）、节点通信、主从分片、故障转移。
+
+
+
+#缓存场景：缓存穿透（空值缓存 + 布隆过滤器）、缓存击穿（互斥锁 + 热点数据永不过期）、缓存雪崩（过期时间随机 + 集群部署 + 熔断）；
+#分布式锁：基于setnx+ 过期时间、Redlock 算法、Lettuce 实现分布式锁；
+#限流场景：基于 ZSet 实现令牌桶 / 漏桶限流、基于incr实现固定窗口限流；
+#其他场景：延时队列（ZSet + 定时扫描）、分布式计数器、会话共享
+
+
 
 
 

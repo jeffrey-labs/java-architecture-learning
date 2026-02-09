@@ -35,11 +35,25 @@ dependencies {
     implementation 'org.apache.httpcomponents.client5:httpclient5'
     annotationProcessor 'org.projectlombok:lombok'
 
+    // Spring Data Redis（Redis客户端，版本由Spring Boot依赖管理插件自动控制）
+    implementation 'org.springframework.boot:spring-boot-starter-data-redis'
+    // Guava（布隆过滤器，需手动指定版本，与Maven一致）
+    implementation 'com.google.guava:guava:31.1-jre'
+    // Redis连接池（commons-pool2，版本由Spring Boot管理）
+    implementation 'org.apache.commons:commons-pool2'
+
     testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
     testAnnotationProcessor 'org.projectlombok:lombok:1.18.42'
     // Source: https://mvnrepository.com/artifact/io.springfox/springfox-swagger2
     implementation("io.springfox:springfox-swagger2:3.0.0")
+
+
+    // Lombok（核心依赖 + 注解处理器，Gradle特有的配置，必须加annotationProcessor）
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+    // Spring Boot测试依赖（仅测试环境生效，对应Maven的scope=test）
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
 }
 
 tasks.named('test') {
