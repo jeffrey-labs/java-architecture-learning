@@ -289,8 +289,6 @@ ZRANK key value
 
 
 
-
-
 --  主要用于查看 Redis 状态、持久化、关闭服务、查看连接
 
 -- 查看 Redis详细状态信息（分模块：server、memory、stats 等）
