@@ -40,7 +40,7 @@ ttl 119
 -- 查看 key 的剩余过期时间（单位：毫秒）
 PTTL 119
 
--- 1. String（字符串）—— 最基础、使用最广 操作redis key value的用法
+-- 1-String（字符串）—— 最基础、使用最广 操作redis key value的用法
 select 2
 set 1001 '1001的字符串数值'
 set 1002 '1-0-0-1' nx ex 10000
@@ -86,7 +86,7 @@ FLUSHDB
 FLUSHALL
 
 select 3
--- 2. Hash（哈希 / 散列）—— 适合存储对象数据
+-- 2-Hash（哈希 / 散列）—— 适合存储对象数据
 HSET 101 id 101 name 'jeffery'
 hget 101 id,name
 -- hash key-value
@@ -96,7 +96,7 @@ HGETALL 101
 
 
 
---3. List（列表）—— 有序、可重复，适合队列 / 栈
+-- 3-List（列表）—— 有序、可重复，适合队列 / 栈
 select 4
 LPUSH 101 'test01' 'test02' 'test03'
 lpop  101
@@ -104,8 +104,14 @@ LRANGE 101 0 -1
 -- 从 srcKey 尾部弹元素，推到 destKey 头部（原子操作，适合可靠消息队列）
 RPOPLPUSH srcKey destKey
 
+-- → 列表：["hello2","hello1"]
+LPUSH msg:100 "hello1" "hello2"
 
---4. Set（集合）—— 无序、唯一，适合去重 / 交集并集
+
+
+
+
+-- 4-Set（集合）—— 无序、唯一，适合去重 / 交集并集
 select 5
 -- 向集合添加元素，自动去重，返回新增元素数量
 SADD 1001 t1001 t1002
@@ -113,7 +119,7 @@ SADD 1001 t1001 t1002
 SMEMBERS 1001
 
 
--- 5. ZSet（有序集合）—— 有序、唯一，适合排名 / 排行榜
+-- 5-ZSet（有序集合）—— 有序、唯一，适合排名 / 排行榜
 select 8
 ping
 
@@ -131,7 +137,21 @@ ZRANGE key start end WITHSCORES
 -- redis knowledge
 
 
+select 11
 
+-- Only if Not Exists，仅当 key 不存在时才设置成功
+-- Expire，设置 key 的过期时间（单位：秒），如 EX 10 → 10 秒过期
+SET lock:key 1 NX EX 过期时间
+
+
+#
+#分布式锁：用SET lock:key 1 NX EX 过期时间（原子操作，避免死锁）；
+#计数器：用INCR/INCRBY（原子性，避免并发问题）；
+#对象缓存：用 Hash（HSET/HGET）替代多个 String，减少 key 冗余；
+#排行榜：用 ZSet 的ZREVRANGE/ZINCRBY（实时更新 + 按分数排名）；
+#去重统计：用 Set 的SADD/SCARD（自动去重，直接统计数量）；
+#避免阻塞：用SCAN替代KEYS，用BGSAVE替代SAVE，用LRANGE限制返回数量；
+#批量操作：用MSET/MGET/HMSET/HMGET替代多次单操作，减少网络 IO
 
 
 ;
