@@ -248,6 +248,14 @@ SRANDMEMBER order:101 2
 -- 从集合随机删除并返回 n 个元素（适合抽奖）
 SPOP order:101 2
 
+-- 获取 k1 和 k2 的并集（所有元素，去重）
+SUNION order:101 order:102
+
+-- 获取 k1 相对于 k2 的差集（k1 有，k2 无）
+SDIFF order:101 order:102
+-- 将 k1 和 k2 的交集保存到 dest 集合（替代直接返回，适合大集合）
+SINTERSTORE dest order:101 order:102
+
 
 
 
@@ -259,7 +267,46 @@ SPOP order:101 2
 -- 适用场景：各种排行榜（如销量、积分、热度）、带权重的消息队列
 -- 核心特点：基于 Set 实现，元素唯一；每个元素关联一个分数（score），按 score升序 / 降序排序；score 可重复
 
+-- 向有序集合添加元素（score - 元素），score 为数字，返回新增数量
+ZADD rank:sale 100 "商品A" 200 "商品B" 150 "商品C"
 
+
+-- 按score 升序获取 [start,end] 元素，WITHSCORES 同时返回分数
+ZRANGE rank:sale 0 5 WITHSCORES
+
+
+-- 按score 降序获取 [start,end] 元素（排行榜核心） | → 销量前 5 商品
+ZREVRANGE rank:sale 0 4 WITHSCORES
+
+-- 获取有序集合的元素数量
+ZCARD rank:sale
+
+ZREM key v1 v2
+
+ZREVRANK key value
+
+ZRANK key value
+
+
+
+
+
+--  主要用于查看 Redis 状态、持久化、关闭服务、查看连接
+
+-- 查看 Redis详细状态信息（分模块：server、memory、stats 等）
+INFO
+
+-- 查看 Redis所有客户端连接（地址、端口、db 编号、空闲时间等）
+CLIENT LIST
+
+--
+DBSIZE
+--
+BGREWRITEAOF
+--
+SHUTDOWN
+--
+MONITOR
 
 
 
