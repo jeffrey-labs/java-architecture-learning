@@ -25,13 +25,49 @@ spring:
           min-idle: 0     # 最小空闲连接
           max-wait: -1ms  # 连接等待时间
   mongodb:
-    uri: mongodb://admin:123456@localhost:27017/admin?authSource=admin&authMechanism=SCRAM-SHA-256
-#    host: localhost
-#    port: 27017
-#    database: admin
-#    username: admin
-#    password: 123456
-#    authentication-database: admin
+#    uri: mongodb://admin:123456@localhost:27017/admin?authSource=admin&authMechanism=SCRAM-SHA-256
+    host: localhost
+    port: 27017
+    database: admin
+    username: admin
+    password: 123456
+    authentication-database: admin
+  # Kafka 核心配置
+  kafka:
+    # 连接地址（单节点 KRaft Kafka 的端口 9092）
+    bootstrap-servers: 127.0.0.1:9092
+    # 生产者配置
+    producer:
+      # 消息键序列化方式
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      # 消息值序列化方式（字符串）
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      # 重试次数（失败自动重试）
+      retries: 1
+      # 批量发送大小（默认16384字节）
+      batch-size: 16384
+      # 缓冲区大小
+      buffer-memory: 33554432
+    # 消费者配置
+    consumer:
+      # 消费组 ID（必须指定，同一组内消费者负载均衡）
+      group-id: springboot-kafka-group
+      # 自动提交偏移量（新手推荐开启）
+      enable-auto-commit: true
+      # 自动提交间隔
+      auto-commit-interval: 1000
+      # 消息键反序列化方式
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      # 消息值反序列化方式
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      # 消费起始位置（earliest：从头消费，latest：消费最新）
+      auto-offset-reset: earliest
+    # 监听配置（消费者监听注解相关）
+    listener:
+      # 并发消费线程数（单节点设1即可）
+      concurrency: 1
+      # 批量消费模式（默认单条）
+      type: single
 
 
 # application.yml

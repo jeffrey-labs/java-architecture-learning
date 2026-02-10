@@ -45,6 +45,9 @@ dependencies {
     //mongodb
     implementation 'org.springframework.boot:spring-boot-starter-data-mongodb'
 
+    // SpringBoot 集成 Kafka 核心依赖
+    implementation 'org.springframework.boot:spring-boot-starter-kafka'
+
     testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
     testAnnotationProcessor 'org.projectlombok:lombok:1.18.42'
