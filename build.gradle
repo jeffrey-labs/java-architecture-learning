@@ -42,6 +42,9 @@ dependencies {
     // Redis连接池（commons-pool2，版本由Spring Boot管理）
     implementation 'org.apache.commons:commons-pool2'
 
+    //mongodb
+    implementation 'org.springframework.boot:spring-boot-starter-data-mongodb'
+
     testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
     testAnnotationProcessor 'org.projectlombok:lombok:1.18.42'

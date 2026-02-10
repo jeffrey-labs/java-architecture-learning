@@ -2,7 +2,7 @@ server:
   port: 8080
 
 
-# application.yml 配置
+
 spring:
   mvc:
     pathmatch:
@@ -24,6 +24,14 @@ spring:
           max-idle: 8     # 最大空闲连接
           min-idle: 0     # 最小空闲连接
           max-wait: -1ms  # 连接等待时间
+  mongodb:
+    uri: mongodb://admin:123456@localhost:27017/admin?authSource=admin&authMechanism=SCRAM-SHA-256
+#    host: localhost
+#    port: 27017
+#    database: admin
+#    username: admin
+#    password: 123456
+#    authentication-database: admin
 
 
 # application.yml
