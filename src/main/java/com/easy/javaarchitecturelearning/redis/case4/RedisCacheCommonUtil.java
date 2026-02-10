@@ -1,6 +1,5 @@
 package com.easy.javaarchitecturelearning.redis.case4;
 
-
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.redis.core.RedisTemplate;

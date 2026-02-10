@@ -1,14 +1,9 @@
 package com.easy.javaarchitecturelearning.redis;
 
-//public class ProductLockServiceTest2 {
-//}
-
-import com.easy.javaarchitecturelearning.redis.case3.ProductLockService;
 import com.easy.javaarchitecturelearning.redis.case4.ProductLock2Service;
 import jakarta.annotation.Resource;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
-//import javax.annotation.Resource;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
