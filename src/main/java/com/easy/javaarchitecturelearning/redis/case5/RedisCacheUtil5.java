@@ -7,7 +7,11 @@ import org.springframework.stereotype.Component;
 //import javax.annotation.Resource;
 import java.util.Random;
 import java.util.concurrent.TimeUnit;
-
+/**
+ *
+ * Java实现 缓存雪崩（过期时间随机 + 集群部署 + 熔断）
+ *
+ * */
 @Slf4j
 @Component
 public class RedisCacheUtil5 {

@@ -5,7 +5,11 @@ import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import java.util.Random;
-
+/***
+ *
+ * Java实现 缓存雪崩（过期时间随机 + 集群部署 + 熔断）
+ *
+ * */
 @Slf4j
 @Service
 public class Product5Service {
