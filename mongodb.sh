@@ -70,6 +70,44 @@ db.test.remove({name:"测试4"}, {justOne:true})
 
 
 
+db.createCollection('user')
+
+db.user.find()
+
+// 切换到测试数据库（可替换为你的业务库）
+// use test_db;
+
+// 插入测试用户数据（包含age、createTime等字段）
+db.user.insertOne({name: "张三", age: 25, createTime: ISODate("2026-02-02T09:00:00Z")})
+
+// createTime: ISODate("2026-02-02T09:00:00Z")
+
+db.user.insertMany([
+    {name: "张三", age: 25,  createTime: ISODate("2026-02-02T09:00:00Z")},
+    {name: "李四", age: 28,  createTime: ISODate("2026-02-02T00:00:00Z")},
+    {name: "王五", age: 25,  createTime: ISODate("2026-02-02T10:00:00Z")},
+    {name: "赵六", age: 30,  createTime: ISODate("2026-02-02T08:00:00Z")},
+    {name: "钱七", age: 28,  createTime: ISODate("2026-02-02T04:00:00Z")},
+    {name: "孙八", age: 22,  createTime: ISODate("2026-02-02T06:00:00Z")},
+    {name: "周九", age: 25,  createTime: ISODate("2026-02-02T01:00:00Z")}
+])
+
+// 查询操作
+// age: -1,
+db.user.find()
+    .sort({ createTime: -1})
+    .limit(7);  // 直接取3条，无需skip
+
+// 创建索引
+db.user.createIndex({age: -1, createTime: -1});
+
+// 查询索引
+db.user.getIndexes();
+
+
+
+
+
 
 
 
