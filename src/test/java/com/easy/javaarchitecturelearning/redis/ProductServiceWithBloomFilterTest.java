@@ -1,6 +1,6 @@
 package com.easy.javaarchitecturelearning.redis;
 
-import com.easy.javaarchitecturelearning.redis.case2.ProductServiceWithBloomFilter;
+import com.easy.javaarchitecturelearning.nosql.redis.case2.ProductServiceWithBloomFilter;
 import jakarta.annotation.Resource;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

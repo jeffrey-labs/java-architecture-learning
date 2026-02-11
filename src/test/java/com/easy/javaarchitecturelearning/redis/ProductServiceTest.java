@@ -1,6 +1,6 @@
 package com.easy.javaarchitecturelearning.redis;
 
-import com.easy.javaarchitecturelearning.redis.case1.ProductService;
+import com.easy.javaarchitecturelearning.nosql.redis.case1.ProductService;
 import jakarta.annotation.Resource;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

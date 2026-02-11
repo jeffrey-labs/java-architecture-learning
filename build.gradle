@@ -44,9 +44,12 @@ dependencies {
 
     //mongodb
     implementation 'org.springframework.boot:spring-boot-starter-data-mongodb'
-
     // SpringBoot 集成 Kafka 核心依赖
     implementation 'org.springframework.boot:spring-boot-starter-kafka'
+    // Spring Boot RabbitMQ 依赖 (核心)
+    implementation 'org.springframework.boot:spring-boot-starter-amqp'
+    // RocketMQ Spring Boot Starter (核心依赖)
+    implementation 'org.apache.rocketmq:rocketmq-spring-boot-starter:2.2.3'
 
     testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'

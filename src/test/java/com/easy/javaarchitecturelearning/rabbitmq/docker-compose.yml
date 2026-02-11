@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  rabbitmq:
+    # 使用官方镜像，management标签自带Web管理界面
+    image: rabbitmq:3.13-management
+    container_name: rabbitmq
+    restart: always
+    hostname: rabbitmq-node1
+    # 环境变量：设置登录账号密码
+    environment:
+      - TZ=Asia/Shanghai # 设置时区
+      - RABBITMQ_DEFAULT_USER=admin
+      - RABBITMQ_DEFAULT_PASS=admin123
+    # 端口映射
+    ports:
+      - "5672:5672"   # AMQP协议端口，应用连接用
+      - "15672:15672" # Web管理界面端口
+    # 数据卷挂载
+    volumes:
+      - ./data:/var/lib/rabbitmq # 数据持久化（重要）
+      - ./logs:/var/log/rabbitmq # 日志持久化
+      - ./conf:/etc/rabbitmq # 配置文件挂载（可选）
+    # 资源限制（可选，防止占用过多文件句柄）
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 65536

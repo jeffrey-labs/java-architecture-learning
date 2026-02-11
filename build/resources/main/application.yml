@@ -1,9 +1,37 @@
 server:
   port: 8080
 
+rocketmq:
+  # NameServer 地址 (必填)
+  name-server: 127.0.0.1:9876
 
+  # 生产者配置
+  producer:
+    # 生产者组名 (自定义，保证唯一)
+    group: my-producer-group
+    # 发送消息超时时间 (毫秒)
+    send-message-timeout: 3000
+    # 发送失败重试次数
+    retry-times-when-send-failed: 2
+
+  # 消费者配置 (可选，如果当前服务只生产不消费可不配)
+  consumer:
+    # 消费者组名
+    group: my-consumer-group
 
 spring:
+  rabbitmq:
+    host: localhost      # RabbitMQ 服务器地址
+    port: 5672           # 端口 (非管理界面端口)
+    username: admin      # 用户名
+    password: admin123   # 密码
+    virtual-host: /      # 虚拟主机
+    # 开启发送端确认机制 (生产环境建议开启)
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    template:
+      mandatory: true
+#spring:
   mvc:
     pathmatch:
       matching-strategy: ant_path_matcher

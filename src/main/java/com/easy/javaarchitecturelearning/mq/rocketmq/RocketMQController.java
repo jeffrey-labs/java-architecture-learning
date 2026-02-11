@@ -1,0 +1,38 @@
+package com.easy.javaarchitecturelearning.mq.rocketmq;
+
+import lombok.RequiredArgsConstructor;
+import org.apache.rocketmq.client.producer.SendResult;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+/**
+ * 测试接口：发送 RocketMQ 消息
+ */
+@RestController
+@RequiredArgsConstructor
+public class RocketMQController {
+
+    private final RocketMQProducerService producerService;
+
+    // 同步发送接口：http://localhost:8080/sendSync?message=hello+sync
+    @GetMapping("/sendSync")
+    public String sendSync(@RequestParam String message) {
+        SendResult result = producerService.sendSyncMessage(message);
+        return "同步发送成功，消息ID：" + result.getMsgId();
+    }
+
+    // 异步发送接口：http://localhost:8080/sendAsync?message=hello+async
+    @GetMapping("/sendAsync")
+    public String sendAsync(@RequestParam String message) {
+        producerService.sendAsyncMessage(message);
+        return "异步发送请求已提交，内容：" + message;
+    }
+
+    // 单向发送接口：http://localhost:8080/sendOneWay?message=hello+oneway
+    @GetMapping("/sendOneWay")
+    public String sendOneWay(@RequestParam String message) {
+        producerService.sendOneWayMessage(message);
+        return "单向发送完成，内容：" + message;
+    }
+}
