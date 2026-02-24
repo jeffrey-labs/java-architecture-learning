@@ -1,4 +1,4 @@
-package com.easy.javaarchitecturelearning.huawei.stack;
+package com.easy.javaarchitecturelearning.interview.huawei.stack;
 
 import java.util.Arrays;
 import java.util.Scanner;
