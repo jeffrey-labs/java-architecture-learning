@@ -1,3 +1,4 @@
 rootProject.name = 'java-architecture-learning'
 
 include 'easycoding-exception-spring-boot-starter'
+include 'easycoding-exception-starter'

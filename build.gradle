@@ -39,7 +39,7 @@ dependencies {
 
     //customized refrence
     implementation 'com.acme:easycoding-exception-spring-boot-starter:1.0.0-SNAPSHOT'
-
+    implementation project(':easycoding-exception-starter')
     // Spring Data Redis (Redis client; version managed automatically by Spring Boot dependency management plugin)
     implementation 'org.springframework.boot:spring-boot-starter-data-redis'
     // Guava (Bloom filter; version specified manually to match Maven)

@@ -1,0 +1,25 @@
+{
+  "groups": [
+    {
+      "name": "easycoding.exception",
+      "type": "com.easycoding.exception.ExceptionProperties",
+      "sourceType": "com.easycoding.exception.ExceptionProperties"
+    }
+  ],
+  "properties": [
+    {
+      "name": "easycoding.exception.enabled",
+      "type": "java.lang.Boolean",
+      "sourceType": "com.easycoding.exception.ExceptionProperties"
+    },
+    {
+      "name": "easycoding.exception.expose-internal-message",
+      "type": "java.lang.Boolean",
+      "sourceType": "com.easycoding.exception.ExceptionProperties"
+    }
+  ],
+  "hints": [],
+  "ignored": {
+    "properties": []
+  }
+}
