@@ -1,7 +1,7 @@
 package com.easy.javaarchitecturelearning.interview;
 
 /**
- * 多态 → Polymorphism
+ * Polymorphism
  *
  * */
 public class Polymorphism {

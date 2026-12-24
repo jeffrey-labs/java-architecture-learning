@@ -16,7 +16,7 @@ public class LoggingFilter implements Filter {
 
     private final Logger logger = LoggerFactory.getLogger(LoggingFilter.class);
 
-    // 可注入其他 Spring Bean
+    // Other Spring beans can be injected here
 
 
     @Override
@@ -42,8 +42,8 @@ class WebConfig {
     public FilterRegistrationBean<LoggingFilter> loggingFilter() {
         FilterRegistrationBean<LoggingFilter> registration = new FilterRegistrationBean<>();
         registration.setFilter(new LoggingFilter());
-        registration.addUrlPatterns("/api/*"); // 只拦截 /api 开头的请求
-        registration.setOrder(1); // 执行顺序（越小越先执行）
+        registration.addUrlPatterns("/api/*"); // Only intercept requests starting with /api
+        registration.setOrder(1); // Execution order (smaller values run first)
         return registration;
     }
 }

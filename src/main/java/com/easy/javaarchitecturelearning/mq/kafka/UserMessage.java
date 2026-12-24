@@ -6,7 +6,7 @@ import lombok.Data;
 import java.io.Serializable;
 
 /**
- * 自定义消息实体
+ * Custom message entity
  */
 @Data
 public class UserMessage implements Serializable {

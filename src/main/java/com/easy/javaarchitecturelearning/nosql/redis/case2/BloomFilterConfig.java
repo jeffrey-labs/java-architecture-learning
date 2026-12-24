@@ -10,24 +10,24 @@ import java.util.List;
 @Configuration
 public class BloomFilterConfig {
 
-    // 预计存入的元素数量（比如系统中有10万件商品）
+    // Expected number of insertions (e.g., 100,000 products in the system)
     private static final long EXPECTED_INSERTIONS = 100000;
-    // 误判率（越小越精准，但占用空间越大）：0.01=1%
+    // False positive probability (smaller is more accurate, but uses more memory): 0.01 = 1%
     private static final double FPP = 0.01;
 
     /**
-     * 初始化商品ID布隆过滤器
+     * Initializes the product ID Bloom filter.
      */
     @Bean
     public BloomFilter<Long> productIdBloomFilter() {
-        // 1. 创建布隆过滤器
+        // 1. Create the Bloom filter
         BloomFilter<Long> bloomFilter = BloomFilter.create(
-                Funnels.longFunnel(),  // 数据类型：Long（商品ID）
-                EXPECTED_INSERTIONS,   // 预计元素数
-                FPP                    // 误判率
+                Funnels.longFunnel(),  // Data type: Long (product ID)
+                EXPECTED_INSERTIONS,   // Expected insertions
+                FPP                    // False positive probability
         );
 
-        // 2. 模拟加载所有有效商品ID（实际项目中从数据库批量加载）
+        // 2. Simulate loading all valid product IDs (in production, batch-load from DB)
         List<Long> validProductIds = getValidProductIdsFromDB();
         for (Long id : validProductIds) {
             bloomFilter.put(id);
@@ -37,11 +37,11 @@ public class BloomFilterConfig {
     }
 
     /**
-     * 模拟从数据库获取所有有效商品ID
+     * Simulates fetching all valid product IDs from the database.
      */
     private List<Long> getValidProductIdsFromDB() {
         List<Long> ids = new ArrayList<>();
-        // 模拟：有效ID为1001-1100
+        // Mock: valid IDs are 1001-1100
         for (long i = 1001; i <= 1100; i++) {
             ids.add(i);
         }

@@ -7,13 +7,13 @@ import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
- * 实战场景：线程池处理请求 + ThreadLocal存储请求追踪ID
+ * Real-world scenario: handling requests with a thread pool + storing request trace IDs in ThreadLocal
  */
 public class CombineUserDemo {
-    // ThreadLocal存储请求追踪ID（全链路追踪）
+    // ThreadLocal stores the request trace ID (distributed end-to-end tracing)
     private static final ThreadLocal<String> TRACE_ID = new ThreadLocal<>();
 
-    // 请求处理任务
+    // Request handling task
     static class RequestHandlerTask implements Runnable {
         private final String requestId;
         private final String traceId;
@@ -26,31 +26,31 @@ public class CombineUserDemo {
         @Override
         public void run() {
             try {
-                // 设置追踪ID
+                // Set trace ID
                 TRACE_ID.set(traceId);
-                // 模拟处理请求（Controller → Service → DAO）
+                // Simulate request processing (Controller -> Service -> DAO)
                 processRequest();
             } finally {
-                // 必须移除，避免内存泄漏
+                // Must remove to avoid memory leaks
                 TRACE_ID.remove();
             }
         }
 
-        // 模拟Service层
+        // Simulate Service layer
         private void processRequest() {
             System.out.println("线程[" + Thread.currentThread().getName() + "]处理请求[" + requestId + "]，追踪ID：" + TRACE_ID.get());
-            // 模拟DAO操作
+            // Simulate DAO operation
             queryDB();
         }
 
-        // 模拟DAO层
+        // Simulate DAO layer
         private void queryDB() {
             System.out.println("线程[" + Thread.currentThread().getName() + "]执行DB操作，追踪ID：" + TRACE_ID.get());
         }
     }
 
     public static void main(String[] args) {
-        // 1. 创建业务线程池
+        // 1. Create business thread pool
         ExecutorService requestThreadPool = new ThreadPoolExecutor(
                 3, 5, 60, TimeUnit.SECONDS,
                 new ArrayBlockingQueue<>(5),
@@ -64,14 +64,14 @@ public class CombineUserDemo {
                 new ThreadPoolExecutor.CallerRunsPolicy()
         );
 
-        // 2. 提交10个请求任务（多线程异步处理）
+        // 2. Submit 10 request tasks (asynchronous multithreaded processing)
         for (int i = 1; i <= 10; i++) {
             String requestId = "REQ_" + i;
             String traceId = "TRACE_" + System.currentTimeMillis() + "_" + i;
             requestThreadPool.execute(new RequestHandlerTask(requestId, traceId));
         }
 
-        // 3. 关闭线程池
+        // 3. Shut down the thread pool
         requestThreadPool.shutdown();
     }
 }

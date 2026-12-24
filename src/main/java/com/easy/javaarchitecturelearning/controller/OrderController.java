@@ -19,7 +19,7 @@ public class OrderController {
 
     @PostMapping("/orders")
     public String createOrder(@RequestParam String type) {
-        Order order = new Order(); // 简化
+        Order order = new Order(); // Simplified
         OrderProcessTemplate processor = processorFactory.getProcessor(type);
         processor.processOrder(order);
         return "订单处理完成";

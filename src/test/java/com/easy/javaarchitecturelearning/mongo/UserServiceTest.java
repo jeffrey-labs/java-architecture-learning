@@ -18,7 +18,7 @@ public class UserServiceTest {
     @Autowired
     private UserService userService;
 
-    // 新增测试
+    // Test saving a user
     @Test
     public void testSaveUser() {
         User user = new User();
@@ -31,14 +31,14 @@ public class UserServiceTest {
         System.out.println("新增用户：" + saveUser);
     }
 
-    // 条件查询测试
+    // Test conditional query
     @Test
     public void testFindUserByCondition() {
         List<User> userList = userService.findUserByCondition();
         System.out.println("条件查询结果：" + userList);
     }
 
-    // 分页查询测试
+    // Test paginated query
     @Test
     public void testFindUserByPage() {
         Page<User> userPage = userService.findUserByPage();

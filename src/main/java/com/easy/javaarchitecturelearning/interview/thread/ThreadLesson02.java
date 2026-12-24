@@ -7,10 +7,10 @@ import java.util.concurrent.ThreadPoolExecutor;
 
 /***
  * Java Knowledge API
- *  继承thread类型
- *  继承runnable接口
- *  实现callable接口
- *  线程池方式创建
+ *  Extend the Thread class
+ *  Implement the Runnable interface
+ *  Implement the Callable interface
+ *  Create threads via a thread pool
  *
  * */
 public class ThreadLesson02 {

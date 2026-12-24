@@ -7,7 +7,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 
 
 /****
- * Redis: 缓存穿透（空值缓存 + 布隆过滤器)
+ * Redis: Cache penetration (null-value caching + Bloom filter)
  *
  *
  * */
@@ -20,11 +20,11 @@ public class ProductServiceTest {
 
     @Test
     public void testCachePenetration() {
-        // 第一次查询不存在的商品（ID=9999）：查数据库，存入空值缓存
+        // First query for non-existent product (ID=9999): hits DB and caches null value
         System.out.println("第一次查询ID=9999：" + productService.getProductById(9999L));
-        // 第二次查询ID=9999：命中空值缓存，不查数据库
+        // Second query for ID=9999: hits null-value cache without querying DB
         System.out.println("第二次查询ID=9999：" + productService.getProductById(9999L));
-        // 查询存在的商品（ID=1001）：查数据库，存入有效缓存
+        // Query existing product (ID=1001): hits DB and caches valid value
         System.out.println("查询ID=1001：" + productService.getProductById(1001L));
     }
 }

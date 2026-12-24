@@ -15,8 +15,8 @@ import org.springframework.stereotype.Service;
 import java.util.UUID;
 
 /**
- * RocketMQ 生产者服务
- * 包含：同步发送、异步发送、单向发送
+ * RocketMQ producer service
+ * Includes: synchronous send, asynchronous send, and one-way send
  */
 @Service
 @ConditionalOnProperty(name = "app.mq.rocketmq.enabled", havingValue = "true")
@@ -24,25 +24,25 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class RocketMQProducerService {
 
-    // 注入官方封装的 RocketMQTemplate（核心）
+    // Inject the official RocketMQTemplate wrapper (core)
     private final RocketMQTemplate rocketMQTemplate;
 
-    // 测试 Topic（自定义，无需手动创建，发送时自动创建）
+    // Test topic (custom, no manual creation needed; auto-created on send)
     public static final String TEST_TOPIC = "demo-test-topic";
 
     /**
-     * 方式1：同步发送（阻塞等待结果，适合关键消息如订单）
+     * Method 1: Synchronous send (blocks waiting for result, suitable for critical messages like orders)
      */
     public SendResult sendSyncMessage(String message) {
         try {
-            // 构建消息（可添加自定义消息ID、标签等）
+            // Build message (can add custom message ID, tag, etc.)
             Message<String> msg = MessageBuilder
                     .withPayload(message)
-                    // 添加唯一消息ID（用于幂等、追踪）
+                    // Add unique message ID (for idempotency and tracing)
                     .setHeader(RocketMQHeaders.KEYS, UUID.randomUUID().toString())
                     .build();
 
-            // 同步发送：topic:tag（tag可选，用于消息过滤）
+            // Synchronous send: topic:tag (tag is optional, used for message filtering)
             SendResult result = rocketMQTemplate.syncSend(TEST_TOPIC + ":demo-tag", msg);
             log.info("✅ 同步发送成功 | 消息ID：{} | 状态：{} | 内容：{}",
                     result.getMsgId(), result.getSendStatus(), message);
@@ -54,7 +54,7 @@ public class RocketMQProducerService {
     }
 
     /**
-     * 方式2：异步发送（非阻塞，回调处理结果，适合高并发场景）
+     * Method 2: Asynchronous send (non-blocking, handles result via callback, suitable for high-concurrency scenarios)
      */
     public void sendAsyncMessage(String message) {
         try {
@@ -63,7 +63,7 @@ public class RocketMQProducerService {
                     .setHeader(RocketMQHeaders.KEYS, UUID.randomUUID().toString())
                     .build();
 
-            // 异步发送：传入 SendCallback 处理结果
+            // Asynchronous send: pass SendCallback to handle the result
             rocketMQTemplate.asyncSend(TEST_TOPIC + ":demo-tag", msg, new SendCallback() {
                 @Override
                 public void onSuccess(SendResult sendResult) {
@@ -82,7 +82,7 @@ public class RocketMQProducerService {
     }
 
     /**
-     * 方式3：单向发送（无回调，不保证送达，适合日志/埋点等非关键消息）
+     * Method 3: One-way send (no callback, no delivery guarantee, suitable for non-critical messages like logs/tracking)
      */
     public void sendOneWayMessage(String message) {
         try {
@@ -91,7 +91,7 @@ public class RocketMQProducerService {
                     .setHeader(RocketMQHeaders.KEYS, UUID.randomUUID().toString())
                     .build();
 
-            // 单向发送：无返回值，不关心结果
+            // One-way send: no return value, does not care about the result
             rocketMQTemplate.sendOneWay(TEST_TOPIC + ":demo-tag", msg);
             log.info("📤 单向发送完成 | 内容：{}", message);
         } catch (Exception e) {

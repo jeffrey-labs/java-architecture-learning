@@ -9,13 +9,13 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /***
- * Redis 缓存击穿方案：
- * 方案 2：热点数据永不过期 - 进阶方案
+ * Redis cache breakdown solutions:
+ * Solution 2: Never-expiring hot data - advanced approach
  *
- * 核心思路
- * 对热点 Key不设置缓存过期时间，避免缓存过期导致的击穿；同时通过两种方式保证缓存数据新鲜：
- * 后台异步线程定期更新缓存（比如每分钟更新一次）；
- * 数据变更时主动更新缓存（比如商品库存变化时，立即更新缓存）。
+ * Core Idea
+ * Do not set an expiration time on hot keys to avoid breakdown caused by cache expiry; keep data fresh via two mechanisms:
+ * Background async threads periodically refresh the cache (e.g., once per minute);
+ * Proactively update the cache when data changes (e.g., update immediately when product inventory changes).
  *
  *
  *
@@ -26,7 +26,7 @@ public class ProductLockServiceTest2 {
     @Resource
     private ProductLock2Service productLock2Service;
 
-    // 模拟100个并发请求
+    // Simulate 100 concurrent requests
     private static final int CONCURRENT_COUNT = 100;
 
     @Test
@@ -34,7 +34,7 @@ public class ProductLockServiceTest2 {
         ExecutorService executorService = Executors.newFixedThreadPool(20);
         CountDownLatch countDownLatch = new CountDownLatch(CONCURRENT_COUNT);
 
-        // 先删除缓存，模拟缓存过期
+        // Delete cache first to simulate cache expiration
         // redisCacheUtil.delete("hot_product:1001");
 
         for (int i = 0; i < CONCURRENT_COUNT; i++) {

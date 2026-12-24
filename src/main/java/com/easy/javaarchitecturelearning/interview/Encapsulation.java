@@ -1,7 +1,7 @@
 package com.easy.javaarchitecturelearning.interview;
 
 /**
- * 封装 → Encapsulation
+ * Encapsulation
  *
  * */
 public class Encapsulation {

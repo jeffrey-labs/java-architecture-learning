@@ -5,17 +5,17 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * Java 异步编程 ComplateableFuture：
- *      支持非阻塞回调 ： thenAccept/whenComplete
- *      支持串行 / 并行 / 聚合编排
- *      提供exceptionally/handle等异常处理方法
- *      支持传入自定义线程池，适配业务场景
+ * Java asynchronous programming with CompletableFuture:
+ *      Supports non-blocking callbacks: thenAccept / whenComplete
+ *      Supports sequential / parallel / aggregated orchestration
+ *      Provides exception handling methods such as exceptionally / handle
+ *      Supports passing a custom thread pool tailored to business scenarios
  *
  *
  * */
 public class Java8AsyncLesson01 {
 
-    // 自定义线程池（实战推荐，核心参数根据业务调整）
+    // Custom thread pool (recommended in production; tune core parameters based on workload)
     private static final ExecutorService CUSTOM_POOL = Executors.newFixedThreadPool(5);
 
 
@@ -23,7 +23,7 @@ public class Java8AsyncLesson01 {
 
 
         /***
-         * 无需返回结果的情况
+         * Case where no return value is needed
          *
          * */
         CompletableFuture<Void> completableFuture = CompletableFuture.runAsync(() -> {

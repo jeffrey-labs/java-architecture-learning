@@ -8,14 +8,15 @@ import org.springframework.boot.test.context.SpringBootTest;
 
 /***
  *
- * Redis: 缓存穿透（空值缓存 + 布隆过滤器)
+ * Redis: Cache penetration (null-value caching + Bloom filter)
  *
- * 方案 2：布隆过滤器（进阶方案）
+ * Solution 2: Bloom filter (advanced approach)
  *
- * 核心思路
- * 布隆过滤器是一种空间高效的概率型数据结构，能快速判断一个元素是否存在（存在一定误判率，但不会漏判）。提前将所有有效商品 ID加载到布隆过滤器，请求先经过过滤器：
- * 若判断 ID 不存在 → 直接返回，不查缓存 / 数据库；
- * 若判断 ID 存在 → 再走缓存 + 数据库流程。
+ * Core Idea
+ * A Bloom filter is a space-efficient probabilistic data structure that quickly checks whether an element exists (may have false positives, never false negatives).
+ * Preload all valid product IDs into the Bloom filter so requests pass through it first:
+ * If ID is not present -> return immediately without querying cache or database;
+ * If ID may be present -> proceed with the cache + database lookup flow.
  *
  *
  * */
@@ -27,11 +28,11 @@ public class ProductServiceWithBloomFilterTest {
 
     @Test
     public void testBloomFilter() {
-        // ID=9999：布隆过滤器直接拦截，不查缓存/数据库
+        // ID=9999: intercepted directly by Bloom filter without querying cache or DB
         System.out.println("查询ID=9999：" + productServiceWithBloomFilter.getProductById(9999L));
-        // ID=1001：布隆过滤器通过，查缓存→数据库→存入缓存
+        // ID=1001: passes Bloom filter, checks cache -> queries DB -> writes to cache
         System.out.println("第一次查询ID=1001：" + productServiceWithBloomFilter.getProductById(1001L));
-        // ID=1001：第二次查询命中缓存
+        // ID=1001: second query hits cache
         System.out.println("第二次查询ID=1001：" + productServiceWithBloomFilter.getProductById(1001L));
     }
 }

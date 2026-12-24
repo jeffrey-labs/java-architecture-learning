@@ -17,12 +17,12 @@ public class ThreadTest {
         int age1 = 33;
 
         /**
-         * 方式一
+         * Approach 1
          * **/
-        // 危险！SQL 注入风险
+        // Dangerous! SQL injection risk
         String query = "SELECT * FROM users WHERE name1 = '" + name1 + "'";
 
-        // 繁琐
+        // Verbose
         String json = "{ \"name1\": \"" + name1 + "\", \"age1\": " + age1 + " }";
 
 
@@ -30,9 +30,9 @@ public class ThreadTest {
 
 
         /**
-         * 方式二
+         * Approach 2
          * */
-        // 启用预览后
+        // After enabling preview features
 
         String name = "World";
         String msg = """
@@ -42,7 +42,7 @@ public class ThreadTest {
 
 
         /**
-         * 正确解决方法：启用 --enable-preview
+         * Proper solution: enable --enable-preview
          * */
         String name2 = "Alice";
         int age2 = 30;
@@ -55,7 +55,7 @@ public class ThreadTest {
         System.out.println(json2);
 
 
-        // 使用 STR 字符串模板（预览特性）
+        // Using STR string template (preview feature)
         String message = STR."Hello \{name1}, you are \{age1} years old.";
 
         System.out.println(message);

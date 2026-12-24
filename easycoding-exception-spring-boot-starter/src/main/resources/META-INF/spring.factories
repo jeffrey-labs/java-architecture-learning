@@ -1,0 +1,3 @@
+# 兼容 Spring Boot 2.6 及以下版本（Boot 2.7+ 使用 META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports）
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+  com.acme.exception.ExceptionAutoConfiguration

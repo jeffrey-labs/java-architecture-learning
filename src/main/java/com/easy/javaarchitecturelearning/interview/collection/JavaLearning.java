@@ -19,7 +19,7 @@ public class JavaLearning {
         System.out.println(str);
 
         /**
-         * 8种基本的数据类型： short/int/long/float/double/byte/char/boolean
+         * 8 primitive data types: short/int/long/float/double/byte/char/boolean
          * */
         int a  =  100;
         int b  =  100;
@@ -47,12 +47,12 @@ public class JavaLearning {
  
 
         /**
-         * hashcode和equal比较
-         *  equal相等 hashcode一定相等
-         *  hashcode相等，equal不一定相等   （常数级效率 哈希定位：时间复杂度o（1））
-         *  compareTo相等 equal相等 反之亦然
+         * Comparison of hashCode and equals
+         *  If equals returns true, hashCode must be equal
+         *  If hashCode is equal, equals is not necessarily true (constant-time hash lookup: O(1) time complexity)
+         *  If compareTo returns 0, equals is true, and vice versa
          *
-         *  无hashcode：需要全量比对哈希桶下标 ｜ 
+         *  Without hashCode: requires full comparison instead of direct hash bucket indexing
          *
          * */
 
@@ -70,8 +70,8 @@ public class JavaLearning {
         System.out.println(b6.hashCode());
 
         /**
-         * equal:比较两个对象的地址
-         * hashcode：根据对象的内存地址生成哈希值-》地址相同哈希值相同
+         * equals: compares the memory addresses of two objects (by default)
+         * hashCode: generates a hash value from the object's memory address -> same address yields the same hash value
          *
          * */
 
@@ -93,7 +93,7 @@ public class JavaLearning {
 
 
         /**
-         * 引用类型：string/数组/集合框架/Stringbuilder/StringBuffer
+         * Reference types: String / arrays / Collections framework / StringBuilder / StringBuffer
          *
          * */
 
@@ -116,9 +116,9 @@ public class JavaLearning {
 
 
         /**
-         * String不可变字符序列
-         *  StringBuilder 非线程安全
-         *  StringBuffer 线程安全
+         * String: immutable character sequence
+         *  StringBuilder: not thread-safe
+         *  StringBuffer: thread-safe
          *
          * */
 
@@ -155,7 +155,7 @@ public class JavaLearning {
         System.out.println(stringBuilder.toString());
 
         StringBuilder sb = new StringBuilder("Java program learning");
-        // 索引：0:J 1:a 2:v 3:a 4:编 5:程 6:学 7:习
+        // Index: 0:J 1:a 2:v 3:a ...
         sb.repeat(1,10);
         System.out.println(sb.toString());
 
@@ -178,7 +178,7 @@ public class JavaLearning {
 
         /**
          *
-         *多维数组表示方法
+         * Ways to declare multidimensional arrays
          * */
         int[] arr01_1 = {1,2,3,4,5,6};
         int[] arr01_2 = new int[2];
@@ -267,7 +267,7 @@ public class JavaLearning {
 
         /***
          * Collections
-         * 集合框架学习 List ，Set， Map
+         * Collections framework learning: List, Set, Map
          * */
         HashMap<Integer, String> map  =  new HashMap();
         map.put(1,"ceshi");

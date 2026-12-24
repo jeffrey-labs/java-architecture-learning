@@ -11,7 +11,7 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class KafkaProducerService {
 
-    // 泛型适配：支持 String/自定义对象
+    // Generic type support: supports String and custom objects
     private final KafkaTemplate<String, Object> kafkaTemplate;
 
 
@@ -19,7 +19,7 @@ public class KafkaProducerService {
     private static final String DEFAULT_TOPIC = "test_topic_1";
 
     /**
-     * 发送简单字符串消息
+     * Send a simple string message
      */
     public void sendMessage(String message) {
         kafkaTemplate.send(DEFAULT_TOPIC, message);
@@ -27,7 +27,7 @@ public class KafkaProducerService {
     }
 
     /**
-     * 发送对象消息
+     * Send an object message
      */
     public void sendUserMessage(UserMessage user) {
         kafkaTemplate.send(DEFAULT_TOPIC, user);
@@ -35,7 +35,7 @@ public class KafkaProducerService {
     }
 
     /**
-     * 发送指定 Key 的消息（用于分区路由）
+     * Send a message with a specific key (for partition routing)
      */
     public void sendMessageWithKey(String key, String message) {
         kafkaTemplate.send(DEFAULT_TOPIC, key, message);
@@ -43,30 +43,30 @@ public class KafkaProducerService {
     }
 
     /**
-     * 发送消息并获取发送结果（异步回调）
+     * Send a message and obtain the send result (asynchronous callback)
      */
 //    public void sendMessageWithCallback(String message) {
 //        kafkaTemplate.send(DEFAULT_TOPIC, message)
 //                .addCallback(
-//                        success -> System.out.println("消息发送成功: " + message),
-//                        failure -> System.err.println("消息发送失败: " + failure.getMessage())
+//                        success -> System.out.println("Message sent successfully: " + message),
+//                        failure -> System.err.println("Failed to send message: " + failure.getMessage())
 //                );
 //    }
 
 
     /**
-     * 异步发送（带回调，核心推荐）
+     * Asynchronous send (with callback, recommended)
      */
 //    public void sendAsync(String topic, Object message) {
-//        // 1. 发送消息，获取异步结果
+//        // 1. Send message and get the async result
 //        CompletableFuture<SendResult<String, Object>> future = kafkaTemplate.send(topic, message);
 //
-//        // 2. 回调处理（显式实现接口，无版本兼容问题）
+//        // 2. Callback handling (explicit interface implementation, no version compatibility issues)
 //        future.addCallback(new ListenableFutureCallback<SendResult<String, Object>>() {
 //            @Override
 //            public void onSuccess(SendResult<String, Object> result) {
-//                // 成功：打印分区、偏移量（便于排查）
-//                log.info("✅ 消息发送成功 | 主题：{} | 内容：{} | 分区：{} | 偏移量：{}",
+//                // Success: log partition and offset (helpful for troubleshooting)
+//                log.info("✅ Message sent successfully | topic: {} | content: {} | partition: {} | offset: {}",
 //                        topic, message,
 //                        result.getRecordMetadata().partition(),
 //                        result.getRecordMetadata().offset());
@@ -74,37 +74,37 @@ public class KafkaProducerService {
 //
 //            @Override
 //            public void onFailure(Throwable ex) {
-//                // 失败：记录详细异常（生产环境建议接入告警）
-//                log.error("❌ 消息发送失败 | 主题：{} | 内容：{} | 原因：{}",
+//                // Failure: log detailed exception (recommended to integrate alerting in production)
+//                log.error("❌ Failed to send message | topic: {} | content: {} | reason: {}",
 //                        topic, message, ex.getMessage(), ex);
 //            }
 //        });
 //    }
 
     /**
-     * 同步发送（阻塞等待结果，适合关键消息）
+     * Synchronous send (blocks waiting for result, suitable for critical messages)
      */
 //    public void sendSync(String topic, Object message) {
 //        try {
-//            // get() 阻塞等待发送结果
+//            // get() blocks waiting for the send result
 //            SendResult<String, Object> result = kafkaTemplate.send(topic, message).get();
-//            log.info("✅ 同步发送成功 | 主题：{} | 偏移量：{}", topic, result.getRecordMetadata().offset());
+//            log.info("✅ Sync send succeeded | topic: {} | offset: {}", topic, result.getRecordMetadata().offset());
 //        } catch (Exception e) {
-//            log.error("❌ 同步发送失败 | 原因：{}", e.getMessage(), e);
-//            // 生产环境：抛出业务异常/重试
-//            throw new RuntimeException("消息发送失败", e);
+//            log.error("❌ Sync send failed | reason: {}", e.getMessage(), e);
+//            // Production: throw business exception or retry
+//            throw new RuntimeException("Failed to send message", e);
 //        }
 //    }
 
     /**
-     * 批量发送（手动攒批，提升吞吐量）
+     * Batch send (manual batching to improve throughput)
      */
 //    public void sendBatch(String topic, Iterable<Object> messages) {
-//        // 批量发送多条消息
+//        // Send multiple messages in batch
 //        CompletableFuture<SendResult<String, Object>> future = kafkaTemplate.send(topic, messages);
 //        future.addCallback(
-//                result -> log.info("✅ 批量发送成功 | 主题：{} | 条数：{}", topic, messages.spliterator().getExactSizeIfKnown()),
-//                ex -> log.error("❌ 批量发送失败 | 原因：{}", ex.getMessage())
+//                result -> log.info("✅ Batch send succeeded | topic: {} | count: {}", topic, messages.spliterator().getExactSizeIfKnown()),
+//                ex -> log.error("❌ Batch send failed | reason: {}", ex.getMessage())
 //        );
 //    }
 }

@@ -3,15 +3,15 @@ package com.easy.javaarchitecturelearning.interview.try_catch_finally;
 
 /***
  * Java try-catch-finally:
- *      场景1:try 块中有 return:
- *          执行流程：try 执行到 return → 暂缓 return，执行 finally → 执行完毕后，执行 try 的 return
+ *      Scenario 1: return inside the try block:
+ *          Execution flow: try reaches return -> defer return, execute finally -> after finally finishes, execute the try return
  *
- *      场景2:catch 块中有 return:
- *          执行流程：try 抛异常 → catch 执行到 return → 暂缓 return，执行 finally → 执行完毕后，执行 catch 的 return
+ *      Scenario 2: return inside the catch block:
+ *          Execution flow: try throws exception -> catch reaches return -> defer return, execute finally -> after finally finishes, execute the catch return
  *
  *
- *      场景3：try 块中有 throw，catch 中有 break
- *          break：暂缓执行 finally先执行
+ *      Scenario 3: throw inside the try block, break inside the catch block:
+ *          break is deferred; finally executes first
  *
  *
  *
@@ -51,17 +51,17 @@ public class JavaTryCatchFinally {
     private static void testException(){
         try {
             System.out.println("try块：准备抛异常 >>>>>>>>");
-            int a = 1 / 0; // 抛出算术异常
+            int a = 1 / 0; // Throws ArithmeticException
             System.out.println("try块：已经抛异常<<<<<<<<");
             return;
         } catch (ArithmeticException e) {
             System.out.println("catch块：捕获到算术异常 <<<<<<<<<");
             return;
         } finally {
-            System.out.println("finally块：必然执行"); // 一定会输出
+            System.out.println("finally块：必然执行"); // Always printed
 //            return;
         }
-//        System.out.println("程序后续代码：正常执行");
+//        System.out.println("Subsequent code: executes normally");
 //        return;
     }
 
@@ -73,9 +73,9 @@ public class JavaTryCatchFinally {
                 System.out.println("try方法执行>>>>>>");
             } catch (ArithmeticException e) {
                 System.out.println("catch块：准备break");
-                break; // 暂缓执行
+                break; // Execution deferred
             } finally {
-                System.out.println("finally块：先执行我"); // 一定会输出
+                System.out.println("finally块：先执行我"); // Always printed
             }
         }
         System.out.println("循环外代码：执行");
@@ -86,11 +86,11 @@ public class JavaTryCatchFinally {
         try {
             System.out.println("try块：执行System.exit");
             System.out.println("强制终止JVM");
-            System.exit(0); // 强制终止JVM
+            System.exit(0); // Forcefully terminate the JVM
         } catch (Exception e) {
             System.out.println("catch块：不会执行");
         } finally {
-            System.out.println("finally块：不会执行"); // JVM已退出，无输出
+            System.out.println("finally块：不会执行"); // JVM has already exited, no output
         }
     }
 }

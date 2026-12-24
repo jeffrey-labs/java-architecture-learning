@@ -16,10 +16,10 @@ public class ProducerController {
 
     @GetMapping("/send/{message}")
     public String sendMessage(@PathVariable String message) {
-        // 发送消息
-        // 参数1: 交换机名称
-        // 参数2: 路由Key (Routing Key)
-        // 参数3: 消息体 (可以是字符串、对象等)
+        // Send message
+        // Param 1: exchange name
+        // Param 2: routing key
+        // Param 3: message body (can be a String, object, etc.)
         rabbitTemplate.convertAndSend(RabbitMQConfig.EXCHANGE_NAME,
                 RabbitMQConfig.ROUTING_KEY,
                 message + " - " + LocalDateTime.now());

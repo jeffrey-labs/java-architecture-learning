@@ -4,10 +4,11 @@ plugins {
     id 'io.spring.dependency-management' version '1.1.7'
 }
 
+
 group = 'com.easy'
 version = '0.0.1-SNAPSHOT'
 description = 'java-architecture-learning'
-//sourceCompatibility = JavaLanguageVersion.of(21) // 根据你的 JDK 版本调整（如 17、21）
+//sourceCompatibility = JavaLanguageVersion.of(21) // Adjust according to your JDK version (e.g., 17, 21)
 
 java {
     toolchain {
@@ -16,7 +17,7 @@ java {
     sourceCompatibility = JavaLanguageVersion.of(21)
 }
 
-//字符串模版配置
+// String template configuration
 tasks.withType(JavaCompile).configureEach {
     options.compilerArgs += ['--enable-preview']
 }
@@ -26,6 +27,7 @@ tasks.withType(JavaExec).configureEach {
 }
 
 repositories {
+    mavenLocal()   // 放在 mavenCentral() 之前，优先读本地仓库
     mavenCentral()
 }
 
@@ -35,20 +37,23 @@ dependencies {
     implementation 'org.apache.httpcomponents.client5:httpclient5'
     annotationProcessor 'org.projectlombok:lombok'
 
-    // Spring Data Redis（Redis客户端，版本由Spring Boot依赖管理插件自动控制）
+    //customized refrence
+    implementation 'com.acme:easycoding-exception-spring-boot-starter:1.0.0-SNAPSHOT'
+
+    // Spring Data Redis (Redis client; version managed automatically by Spring Boot dependency management plugin)
     implementation 'org.springframework.boot:spring-boot-starter-data-redis'
-    // Guava（布隆过滤器，需手动指定版本，与Maven一致）
+    // Guava (Bloom filter; version specified manually to match Maven)
     implementation 'com.google.guava:guava:31.1-jre'
-    // Redis连接池（commons-pool2，版本由Spring Boot管理）
+    // Redis connection pool (commons-pool2; version managed by Spring Boot)
     implementation 'org.apache.commons:commons-pool2'
 
     //mongodb
     implementation 'org.springframework.boot:spring-boot-starter-data-mongodb'
-    // SpringBoot 集成 Kafka 核心依赖
+    // Core dependency for Spring Boot Kafka integration
     implementation 'org.springframework.boot:spring-boot-starter-kafka'
-    // Spring Boot RabbitMQ 依赖 (核心)
+    // Core Spring Boot RabbitMQ dependency
     implementation 'org.springframework.boot:spring-boot-starter-amqp'
-    // RocketMQ Spring Boot Starter (核心依赖)
+    // RocketMQ Spring Boot Starter (core dependency)
     implementation 'org.apache.rocketmq:rocketmq-spring-boot-starter:2.2.3'
 
     testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
@@ -58,10 +63,10 @@ dependencies {
     implementation("io.springfox:springfox-swagger2:3.0.0")
 
 
-    // Lombok（核心依赖 + 注解处理器，Gradle特有的配置，必须加annotationProcessor）
+    // Lombok (core dependency + annotation processor; Gradle requires annotationProcessor)
     compileOnly 'org.projectlombok:lombok'
     annotationProcessor 'org.projectlombok:lombok'
-    // Spring Boot测试依赖（仅测试环境生效，对应Maven的scope=test）
+    // Spring Boot test dependency (test scope only, equivalent to Maven scope=test)
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
 }
 

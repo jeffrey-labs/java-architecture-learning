@@ -3,7 +3,7 @@ package com.easy.javaarchitecturelearning.java_version.demo.case1;
 import org.springframework.stereotype.Service;
 
 @Service
-@OrderType("NORMAL") // 自定义注解，用于区分类型（可选）
+@OrderType("NORMAL") // Custom annotation used to distinguish types (optional)
 public class NormalOrderProcessor extends OrderProcessTemplate {
 
     @Override

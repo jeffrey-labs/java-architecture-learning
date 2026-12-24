@@ -12,24 +12,24 @@ import java.util.Date;
 import java.util.List;
 
 /**
- * 用户实体类，映射 MongoDB 的 user 集合（集合名默认类名小写，可通过@Document指定）
+ * User entity mapped to MongoDB's "user" collection (defaults to lowercase class name; customizable via @Document).
  */
-@Data // Lombok 自动生成get/set/toString
+@Data // Lombok auto-generates getters, setters, and toString
 @NoArgsConstructor
 @AllArgsConstructor
-@Document(collection = "user") // 指定映射的集合名（相当于MySQL的表名）
+@Document(collection = "user") // Target MongoDB collection name (equivalent to a MySQL table)
 public class User {
-    @Id // 映射 MongoDB 的 _id 字段（主键），MongoDB 会自动生成ObjectId
+    @Id // Maps to MongoDB's _id primary key; MongoDB auto-generates an ObjectId
     private String id;
 
-    @Field("user_name") // 映射集合中的字段名（可选，默认与属性名一致）
+    @Field("user_name") // Maps to the field name in the collection (optional; defaults to property name)
     private String userName;
 
     private Integer age;
 
     private String gender;
 
-    private List<String> hobbies; // 数组类型，映射 MongoDB 的数组字段
+    private List<String> hobbies; // Array type, mapped to a MongoDB array field
 
-    private Date createTime; // 时间类型，映射 MongoDB 的 Date 字段
+    private Date createTime; // Date type, mapped to a MongoDB Date field
 }

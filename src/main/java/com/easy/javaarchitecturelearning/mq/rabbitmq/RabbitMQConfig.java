@@ -9,14 +9,14 @@ import org.springframework.context.annotation.Configuration;
 @ConditionalOnProperty(name = "app.mq.rabbitmq.enabled", havingValue = "true")
 public class RabbitMQConfig {
 
-    // 定义队列名称、交换机名称、路由Key
+    // Define queue name, exchange name, and routing key
     public static final String QUEUE_NAME = "hello.queue";
     public static final String EXCHANGE_NAME = "hello.exchange";
     public static final String ROUTING_KEY = "hello.key";
 
     /**
-     * 创建队列
-     * durable: 持久化，重启后队列不丢失
+     * Create the queue
+     * durable: persistent so the queue is not lost after a restart
      */
     @Bean
     public Queue helloQueue() {
@@ -24,7 +24,7 @@ public class RabbitMQConfig {
     }
 
     /**
-     * 创建交换机 (这里以 DirectExchange 为例)
+     * Create the exchange (using DirectExchange as an example)
      */
     @Bean
     public DirectExchange helloExchange() {
@@ -32,7 +32,7 @@ public class RabbitMQConfig {
     }
 
     /**
-     * 绑定队列到交换机
+     * Bind the queue to the exchange
      */
     @Bean
     public Binding helloBinding() {

@@ -37,7 +37,7 @@ public class Test01 {
 
 
         List<Integer> numbers_res = Arrays.asList(1, 2, 3, 4, 5);
-// 求平方和
+// Compute the sum of squares
         int to = numbers_res.stream()
                 .map(x -> x * x)
                 .filter(x -> x > 0)
@@ -61,25 +61,25 @@ public class Test01 {
 
 
         /**
-         * Java8 函数式编程 + 响应式编程
-         *      1 lambda表达时
-         *      2 函数式接口
+         * Java 8 functional programming + reactive programming
+         *      1 Lambda expressions
+         *      2 Functional interfaces
          *      3 Stream API
-         *      4 方法的饮用
-         *      5 默认方法
-         *      6 新的日期时间 java.time
-         *      7 optional类 npe
-         *      8 允许重复注解
-         *      9 类型注解
+         *      4 Method references
+         *      5 Default methods
+         *      6 New date/time API (java.time)
+         *      7 Optional class (avoiding NPE)
+         *      8 Repeatable annotations
+         *      9 Type annotations
          *
-         * Java9
-         *  JPMS（Java Platform Module System）
-         *  解决JAR地狱问题
-         *  实现强封装
-         *  提升启动速度和内存效率
+         * Java 9
+         *  JPMS (Java Platform Module System)
+         *  Solves JAR hell
+         *  Enforces strong encapsulation
+         *  Improves startup speed and memory efficiency
          *
-         *Java10
-         *   局部变量类型推断
+         * Java 10
+         *   Local variable type inference
          *
          *
          *

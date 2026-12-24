@@ -8,7 +8,7 @@ public class JavaBasicKnowledge {
          *
          * */
 
-        short a1 = 10000;//2   16位 65535 -128 ~ 127
+        short a1 = 10000;// 2 bytes, 16-bit, 65535 (-128 ~ 127)
         short a1_1 = Byte.MAX_VALUE; //
         int a2 = 1000;
         int a2_2 = Integer.MIN_VALUE; // -2147483648 -  21e
@@ -34,15 +34,15 @@ public class JavaBasicKnowledge {
 
 
         /****
-         * Object对象的常用方法的介绍？？？？
+         * Overview of common Object methods:
          *
-         *      clone方法
-         *      finalize方法
-         *      equal方法：
-         *             equal和==不一样
-         *      hashcode方法：
-         *      notify方法：
-         *      notifyAll方法
+         *      clone method
+         *      finalize method
+         *      equals method:
+         *             equals is different from ==
+         *      hashCode method:
+         *      notify method:
+         *      notifyAll method
          *
          *
          *
@@ -53,10 +53,10 @@ public class JavaBasicKnowledge {
 //        User user = User.class.newInstance();
 
         /**
-         * 创建Runnable实现类
-         * 重新run方法
-         * 创建runnable实例对象
-         * 创建thread对象
+         * Create a Runnable implementation class
+         * Override the run method
+         * Create a Runnable instance
+         * Create a Thread object
          *
          * */
 

@@ -6,16 +6,16 @@ import java.util.Optional;
 
 /**
  * Optional
- *         关键点回顾
- *         核心思路：Optional 通过 “封装可能为 null 的对象”+“显式处理 null 场景”，从语法层面避免直接操作 null，从而解决 NPE；
- *         核心用法：
- *         封装：Optional.ofNullable(obj)（兼容 null / 非 null）；
- *         取值：map链式调用替代多层 if-null；
- *         兜底：orElse/orElseGet/orElseThrow处理 null 场景；
- *         避坑核心：
- *         避免用isPresent() + get()（回到传统 if-null）；
- *         仅将 Optional 作为方法返回值，不做参数 / 成员变量；
- *         嵌套取值用flatMap避免 Optional 嵌套。
+ *         Key takeaways review
+ *         Core idea: Optional wraps a potentially null object and enforces explicit null handling, avoiding direct null operations at the syntax level to prevent NPEs.
+ *         Core usage:
+ *         Wrapping: Optional.ofNullable(obj) (handles both null and non-null);
+ *         Extracting: chained map calls replace nested if-null checks;
+ *         Fallback: orElse / orElseGet / orElseThrow handle null cases;
+ *         Pitfalls to avoid:
+ *         Avoid using isPresent() + get() (falls back to traditional if-null);
+ *         Only use Optional as a method return type, not as a parameter or field;
+ *         Use flatMap for nested extractions to avoid nested Optionals.
  * */
 public class Java8Optional {
     public static void main(String[] args) {

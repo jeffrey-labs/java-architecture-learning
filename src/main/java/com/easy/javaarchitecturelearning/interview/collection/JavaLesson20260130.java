@@ -26,7 +26,7 @@ public class JavaLesson20260130 {
             System.out.println("finally执行的部分>>>>>>>>>>>>>>" + "\n");
         }
 
-//        System.out.println("跳出try-catch-finally执行的部分");
+//        System.out.println("Code executed after exiting try-catch-finally");
 //        return "hello world >>>>>>>>>";
 
     }

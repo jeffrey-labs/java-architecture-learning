@@ -15,11 +15,11 @@ public class KafkaProducerTest {
 
     @Test
     public void testSendMessage() {
-        // 发送 3 条测试消息
+        // Send test messages
         for (int i = 0; i < 10; i++) {
             kafkaProducerService.sendMessageWithKey("test_topic_1", "2026-02-11 >>>> 测试消息 " + i);
         }
-        // 等待消息发送完成（避免测试提前结束）
+        // Wait for message sending to complete (prevent test from exiting early)
         try {
             Thread.sleep(3000);
         } catch (InterruptedException e) {

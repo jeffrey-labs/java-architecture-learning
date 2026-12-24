@@ -19,13 +19,13 @@ public class Java8AsyncLesson02 {
             }catch (InterruptedException ex){
 
             }
-            return 9999; //返回数量
+            return 9999; // Return count
 
         }, customized_pool);
 
 
 //        future.thenAcceptAsync(result  -> {
-//            System.out.println("异步任务结果： "+ result);
+//            System.out.println("Async task result: "+ result);
 //        });
 
         future.thenAccept( result -> {

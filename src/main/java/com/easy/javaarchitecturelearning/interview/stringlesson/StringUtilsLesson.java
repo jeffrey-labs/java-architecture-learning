@@ -1,8 +1,8 @@
 package com.easy.javaarchitecturelearning.interview.stringlesson;
 
 /***
- * StringBuffer 线程安全  synchronized
- * StringBuilder 非线程安全
+ * StringBuffer: thread-safe (synchronized)
+ * StringBuilder: not thread-safe
  *
  * */
 public class StringUtilsLesson {

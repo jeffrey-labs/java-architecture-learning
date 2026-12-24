@@ -2,7 +2,7 @@ package com.easy.javaarchitecturelearning.java_version.java17;
 
 public class Java17_Test01 {
 
-    // 1. 定义密封类
+    // 1. Define a sealed interface
     public sealed interface Expr permits Constant, Add, Multiply {
 
     }
@@ -11,7 +11,7 @@ public class Java17_Test01 {
     record Add(Expr left, Expr right) implements Expr {}
     record Multiply(Expr left, Expr right) implements Expr {}
 
-    // 2. 使用模式匹配计算表达式
+    // 2. Evaluate the expression using pattern matching
     public static int eval(Expr expr) {
         return switch (expr) {
             case Constant c -> c.value();
@@ -20,9 +20,9 @@ public class Java17_Test01 {
         };
     }
 
-    // 3. 测试
+    // 3. Test
     public static void main(String[] args) {
         Expr expr = new Add(new Constant(3), new Multiply(new Constant(4), new Constant(5)));
-        System.out.println(eval(expr)); // 输出: 23
+        System.out.println(eval(expr)); // Output: 23
     }
 }

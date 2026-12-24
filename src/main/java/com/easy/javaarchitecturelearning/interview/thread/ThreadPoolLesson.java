@@ -5,12 +5,12 @@ import java.util.concurrent.Executors;
 
 /**
  * ThreadPoolLesson:
- *  corePoolSize:线程池核心线程数量
- *  maximumPoolSize:线程池最大线程数量
- *  keepAliverTime:当活跃线程数大于核心线程数时，空闲的多余线程最大存活时间
- *  unit:存活时间的单位
- *  workQueue:存放任务的队列
- *  handler:超出线程范围和队列容量的任务的处理程序
+ *  corePoolSize: number of core threads in the thread pool
+ *  maximumPoolSize: maximum number of threads allowed in the thread pool
+ *  keepAliveTime: maximum idle time for excess threads when active threads exceed corePoolSize
+ *  unit: time unit for keepAliveTime
+ *  workQueue: queue used to hold pending tasks
+ *  handler: rejection policy for tasks exceeding thread capacity and queue size
  * */
 public class ThreadPoolLesson {
 
@@ -33,9 +33,9 @@ public class ThreadPoolLesson {
 
 
         System.out.println("executorService01 method value: >>>" + executorService01);
-        //方式二
+        // Approach 2
         executorService01.execute(customized_runnable);
-        //方式一
+        // Approach 1
 //        executorService01.submit(customized_runnable);
         executorService01.shutdown();
 

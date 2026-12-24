@@ -1,7 +1,7 @@
 package com.easy.javaarchitecturelearning.interview;
 
 /**
- * 继承 → Inheritance
+ * Inheritance
  * */
 public class Inheritance {
 }

@@ -11,10 +11,10 @@ public class OrderProcessorFactory {
 
     private final Map<String, OrderProcessTemplate> processorMap = new HashMap<>();
 
-    // 构造时注入所有子类 Bean
+    // Inject all subclass beans during construction
     public OrderProcessorFactory(List<OrderProcessTemplate> processors) {
         for (OrderProcessTemplate processor : processors) {
-            // 通过反射获取 @OrderType 注解值
+            // Retrieve the @OrderType annotation value via reflection
             OrderType annotation = processor.getClass().getAnnotation(OrderType.class);
             if (annotation != null) {
                 processorMap.put(annotation.value(), processor);

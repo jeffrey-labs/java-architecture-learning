@@ -10,6 +10,13 @@
         <module name="com.easy.java-architecture-learning.main" />
         <module name="com.easy.java-architecture-learning.test" />
       </profile>
+      <profile name="Gradle Imported" enabled="true">
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.springframework.boot/spring-boot-configuration-processor/4.0.0/3b636bdd98db0073a39eb9794af75f05684c6598/spring-boot-configuration-processor-4.0.0.jar" />
+        </processorPath>
+        <module name="java-architecture-learning.easycoding-exception-spring-boot-starter.main" />
+      </profile>
     </annotationProcessing>
     <bytecodeTargetLevel target="21" />
   </component>

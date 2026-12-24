@@ -2,22 +2,22 @@ version: '3.8'
 
 services:
   mongodb:
-    image: mongo:7.0  # 推荐5.0+版本，默认SCRAM-SHA-256
+    image: mongo:7.0  # Recommended 5.0+, defaults to SCRAM-SHA-256
     container_name: mongodb-single-node
     restart: always
     ports:
       - "27017:27017"
     environment:
-      # 初始化root账号密码
+      # Initialize root username and password
       - MONGO_INITDB_ROOT_USERNAME=admin
       - MONGO_INITDB_ROOT_PASSWORD=123456
     volumes:
-      # 数据持久化
+      # Data persistence
       - mongodb-data:/data/db
-      # 初始化脚本（强制指定用户的认证机制为SCRAM-SHA-256）
+      # Init script (explicitly sets user authentication mechanism to SCRAM-SHA-256)
       - ./init-mongo.js:/docker-entrypoint-initdb.d/init-mongo.js
     command:
-      # 仅保留--auth开启认证（核心），移除错误的authenticationMechanisms参数
+      # Keep only --auth to enable authentication; remove invalid authenticationMechanisms flag
       - --auth
     networks:
       - mongodb-net

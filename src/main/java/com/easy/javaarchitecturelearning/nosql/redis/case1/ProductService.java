@@ -12,56 +12,56 @@ public class ProductService {
     @Resource
     private RedisCacheUtil redisCacheUtil;
 
-    // 空值缓存过期时间：5分钟（较短，避免缓存大量无效空值）
+    // Expiration time for null-value cache: 5 minutes (short, to avoid caching too many invalid null entries)
     private static final long NULL_VALUE_EXPIRE_TIME = 5;
 
     /**
-     * 查询商品（带空值缓存）
+     * Queries a product with null-value caching.
      */
     public String getProductById(Long productId) {
-        // 1. 定义缓存Key
+        // 1. Define cache key
         String cacheKey = "product:" + productId;
 
-        // 2. 先查缓存
+        // 2. Check cache first
         Object cacheValue = redisCacheUtil.getCache(cacheKey);
         if (cacheValue != null) {
-            // 2.1 缓存命中：如果是空值，直接返回null
+            // 2.1 Cache hit: if it is a null placeholder, return null directly
             if ("".equals(cacheValue)) {
                 log.info("缓存命中空值，productId={}", productId);
                 return null;
             }
-            // 2.2 缓存命中有效数据，返回
+            // 2.2 Cache hit with valid data; return it
             log.info("缓存命中有效数据，productId={}", productId);
             return (String) cacheValue;
         }
 
-        // 3. 缓存未命中，查数据库（模拟DB查询）
+        // 3. Cache miss; query the database (simulated DB query)
         log.info("缓存未命中，查询数据库，productId={}", productId);
         String productInfo = queryProductFromDB(productId);
 
-        // 4. 处理数据库查询结果
+        // 4. Handle database query result
         if (productInfo == null) {
-            // 4.1 数据库无数据：存入空值缓存，防止穿透
+            // 4.1 No data in DB: store empty value in cache to prevent cache penetration
             redisCacheUtil.setCache(cacheKey, "", NULL_VALUE_EXPIRE_TIME, TimeUnit.MINUTES);
             log.info("数据库无数据，存入空值缓存，productId={}", productId);
             return null;
         }
 
-        // 4.2 数据库有数据：存入缓存（设置较长过期时间，比如1小时）
+        // 4.2 Data found in DB: store in cache with a longer expiration time (e.g., 1 hour)
         redisCacheUtil.setCache(cacheKey, productInfo, 60, TimeUnit.MINUTES);
         log.info("数据库有数据，存入缓存，productId={}", productId);
         return productInfo;
     }
 
     /**
-     * 模拟数据库查询
+     * Simulates a database query.
      */
     private String queryProductFromDB(Long productId) {
-        // 模拟逻辑：仅ID为1001的商品存在
+        // Mock logic: only product with ID 1001 exists
         if (1001L == productId ) {
             return "小米14 Pro | 4999元 | 库存1000";
         }
-        // 其他ID均不存在
+        // All other IDs do not exist
         return null;
     }
 }

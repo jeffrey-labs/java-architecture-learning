@@ -11,7 +11,7 @@ public class RestTemplateExceptionHandler {
 
     @ExceptionHandler(ResourceAccessException.class)
     public ResponseEntity<String> handleTimeout(ResourceAccessException ex) {
-        // 记录日志
+        // Log the error
 //        log.warn("External service call timeout", ex);
         return ResponseEntity.status(504).body("Service unavailable, please try later.");
     }

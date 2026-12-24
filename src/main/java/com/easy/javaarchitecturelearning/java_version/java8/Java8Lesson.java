@@ -4,17 +4,17 @@ import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /***
- * Java 线程 Thread：
- *      run： 普通方法调用，同步执行任务 无新线程 可以重复调用
- *      start ：启动一个新线程，JVM通过native从新建状态转换就绪状态 异步执行 限制调用一次
+ * Java Thread:
+ *      run: regular method call, executes synchronously without creating a new thread, can be called repeatedly
+ *      start: starts a new thread; JVM transitions it from NEW to RUNNABLE via native call, executes asynchronously, can only be called once
  *
- *      实现runnable接口
- *      继承 thread类型
+ *      Implement the Runnable interface
+ *      Extend the Thread class
  *
- *      线程状态：
- *          NEW， RUNNABLE，BLOCKED，WAITING，TIMED_WAITING，TERMINATED
+ *      Thread states:
+ *          NEW, RUNNABLE, BLOCKED, WAITING, TIMED_WAITING, TERMINATED
  *
- * 线程池：ThreadPool
+ * Thread pool: ThreadPool
  *
  *
  * */
@@ -34,14 +34,14 @@ public class Java8Lesson {
         Java8Test java8Test  = new Java8Test();
         Thread process_thread = new Thread(runnable,"test runnable -----------");
         System.out.println(process_thread.getState());
-        process_thread.start(); //调用两次 抛IllegalThreadStateException
+        process_thread.start(); // Calling twice throws IllegalThreadStateException
         System.out.println("start state ->>>>>" + process_thread.getState());
         process_thread.run();
         System.out.println("run state ->>>>>" + process_thread.getState());
 
         System.out.println(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
 
-        //创建固定线程数的线程池。ThreadPoolExecutor
+        // Create a fixed-size thread pool (ThreadPoolExecutor)
         ExecutorService pool  = Executors.newFixedThreadPool(2);
         pool.execute(() -> System.out.println("线程池执行runnable: " + Thread.currentThread().getName()));
 
@@ -58,14 +58,14 @@ public class Java8Lesson {
         ScheduledExecutorService schedulPool = Executors.newScheduledThreadPool(1);
         schedulPool.scheduleAtFixedRate(() -> {
             System.out.println("test scheduleAtFixedRate count: " +  i.getAndIncrement());
-        }, 1, 100, TimeUnit.SECONDS); //上一次执行的开始时间+固定频率 有追赶的任务
+        }, 1, 100, TimeUnit.SECONDS); // Previous start time + fixed period; catches up on missed executions
 
 
 
         ScheduledExecutorService customizedPools = Executors.newScheduledThreadPool(1);
         customizedPools.scheduleWithFixedDelay(() -> {
             System.out.println("test scheduleWithFixedDelay count: " +  i.getAndIncrement());
-        }, 1, 100, TimeUnit.SECONDS); //上一次任务的结束时间+ 固定的执行 无追赶
+        }, 1, 100, TimeUnit.SECONDS); // Previous completion time + fixed delay; no catch-up
 
     }
 
@@ -86,7 +86,7 @@ class Java8Test{
             }
         };
 
-        // Java8：Lambda表达式实现Runnable
+        // Java 8: implement Runnable using a lambda expression
         Runnable newrunnable  = ()-> System.out.println("Lambda简化写法");
     }
 }

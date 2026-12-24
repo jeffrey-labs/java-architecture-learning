@@ -1,7 +1,7 @@
 version: '3.8'
 
 services:
-  # 1. NameServer 服务
+  # 1. NameServer service
   namesrv:
     image: apache/rocketmq:5.3.2
     container_name: rmqnamesrv
@@ -13,7 +13,7 @@ services:
     command: ["sh", "mqnamesrv"]
     restart: always
 
-  # 2. Broker 服务
+  # 2. Broker service
   broker:
     image: apache/rocketmq:5.3.2
     container_name: rmqbroker
@@ -26,22 +26,22 @@ services:
       - ./data/store:/home/rocketmq/store
       - ./conf/broker.conf:/home/rocketmq/conf/broker.conf
     environment:
-      # 指定 NameServer 地址
+      # Specify NameServer address
       - NAMESRV_ADDR=namesrv:9876
-      # 设置 JVM 内存参数（根据服务器配置调整，单机测试可适当调小）
+      # Set JVM memory options (adjust for your server; can be reduced for local testing)
       - JAVA_OPT_EXT=-server -Xms512m -Xmx512m -Xmn256m
     command: ["sh", "mqbroker", "-c", "/home/rocketmq/conf/broker.conf"]
     depends_on:
       - namesrv
     restart: on-failure
 
-  # 3. Proxy 服务 (5.x 新增的代理层)
+  # 3. Proxy service (proxy layer introduced in 5.x)
   proxy:
     image: apache/rocketmq:5.3.2
     container_name: rmqproxy
     ports:
-      - "8080:8080"   # HTTP 端口
-      - "8081:8081"   # gRPC 端口 (客户端主要连接此端口)
+      - "8080:8080"   # HTTP port
+      - "8081:8081"   # gRPC port (primary port for client connections)
     depends_on:
       - broker
       - namesrv
@@ -51,14 +51,14 @@ services:
     command: ["sh", "mqproxy"]
     restart: on-failure
 
-  # 4. Console 控制台 (可视化管理界面)
+  # 4. Console (web management UI)
   console:
     image: apacherocketmq/rocketmq-dashboard:latest
     container_name: rmqconsole
     ports:
       - "8082:8080"
     environment:
-      # 指定 NameServer 地址
+      # Specify NameServer address
       - JAVA_OPTS=-Drocketmq.namesrv.addr=namesrv:9876
     depends_on:
       - proxy

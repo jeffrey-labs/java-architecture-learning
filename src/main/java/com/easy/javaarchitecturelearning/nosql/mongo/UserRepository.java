@@ -6,17 +6,17 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 /**
- * 继承 MongoRepository<实体类, 主键类型>，自动获得CRUD方法
+ * Extends MongoRepository<Entity, IdType> to automatically inherit CRUD methods.
  */
 @Repository
 public interface UserRepository extends MongoRepository<User, String> {
-    // 自定义查询方法（SpringData 自动解析方法名生成查询）
-    // 示例1：按年龄查询用户
+    // Custom query methods (Spring Data automatically derives queries from method names)
+    // Example 1: find users by age
     List<User> findByAge(Integer age);
 
-    // 示例2：按年龄范围查询（大于等于min，小于等于max）
+    // Example 2: find users by age range (inclusive of min and max)
     List<User> findByAgeBetween(Integer minAge, Integer maxAge);
 
-    // 示例3：按用户名模糊查询（like）
+    // Example 3: fuzzy search by username (like)
     List<User> findByUserNameLike(String userName);
 }

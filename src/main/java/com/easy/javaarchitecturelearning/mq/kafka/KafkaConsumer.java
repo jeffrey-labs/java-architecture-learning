@@ -7,19 +7,19 @@ import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Component;
 
 /**
- * Kafka 消费者
+ * Kafka consumer
  */
 @Component
 @ConditionalOnProperty(name = "app.mq.kafka.enabled", havingValue = "true")
-@Slf4j // 日志注解
+@Slf4j // Logging annotation
 public class KafkaConsumer {
 
-    // 监听名为 "test_topic" 的 Topic（与生产者发送的 Topic 一致）
+    // Listen to the topic named "test_topic" (matches the topic sent by the producer)
     @KafkaListener(topics = "test_topic_1", groupId = "springboot-kafka-group")
     public void consumeMessage(String message) {
-        // 处理消费到的消息
+        // Process the consumed message
         log.info("📩 消费到 Kafka 消息：{}", message);
-        // 业务逻辑：如入库、打印、调用其他服务等
+        // Business logic: e.g., persist to database, print, call other services, etc.
         System.out.println("处理消息：" + message);
     }
 

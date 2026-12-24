@@ -11,11 +11,12 @@ import java.util.concurrent.Executors;
 
 /****
  *
- * Redis: Java实现缓存击穿（互斥锁 + 热点数据永不过期)
+ * Redis: Java implementation of cache breakdown prevention (mutex lock + never-expiring hot data)
  *
- * 核心思路
- * 当缓存失效时，只有一个请求能获取分布式锁，去数据库查询并更新缓存；其他请求获取不到锁，则等待一段时间后重试，
- * 直到缓存更新完成。这样能保证同一时间只有一个请求访问数据库，避免击穿。
+ * Core Idea
+ * When a cache entry expires, only one request can acquire the distributed lock to query the database and rebuild the cache;
+ * other requests that fail to acquire the lock wait briefly and retry until the cache is updated.
+ * This ensures only one request hits the database at a time, preventing cache breakdown.
  *
  * */
 @SpringBootTest
@@ -24,7 +25,7 @@ public class ProductLockServiceTest {
     @Resource
     private ProductLockService productLockService;
 
-    // 模拟100个并发请求
+    // Simulate 100 concurrent requests
     private static final int CONCURRENT_COUNT = 100;
 
     @Test
@@ -32,7 +33,7 @@ public class ProductLockServiceTest {
         ExecutorService executorService = Executors.newFixedThreadPool(20);
         CountDownLatch countDownLatch = new CountDownLatch(CONCURRENT_COUNT);
 
-        // 先删除缓存，模拟缓存过期
+        // Delete cache first to simulate cache expiration
         // redisCacheUtil.delete("hot_product:1001");
 
         for (int i = 0; i < CONCURRENT_COUNT; i++) {

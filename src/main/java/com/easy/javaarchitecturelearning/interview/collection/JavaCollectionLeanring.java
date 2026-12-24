@@ -8,7 +8,7 @@ import java.util.*;
 import java.util.stream.Stream;
 
 /**
- * Java集合框架：
+ * Java Collections Framework:
  *  Collection
  *      List Set Queue
  *          ArrayList/LinkedArrayList / LinkedhashSet

@@ -1,7 +1,7 @@
 server:
   port: 8081
 
-# 本地按需启用消息队列开关（需要联调对应中间件时改为 true）
+# Local on-demand message queue switches (set to true when integrating with the corresponding middleware)
 app:
   mq:
     rocketmq:
@@ -12,31 +12,31 @@ app:
       enabled: false
 
 rocketmq:
-  # NameServer 地址 (必填)
+  # NameServer address (required)
   name-server: 127.0.0.1:9876
 
-  # 生产者配置
+  # Producer configuration
   producer:
-    # 生产者组名 (自定义，保证唯一)
+    # Producer group name (custom, must be unique)
     group: my-producer-group
-    # 发送消息超时时间 (毫秒)
+    # Send message timeout (ms)
     send-message-timeout: 3000
-    # 发送失败重试次数
+    # Retry count on send failure
     retry-times-when-send-failed: 2
 
-  # 消费者配置 (可选，如果当前服务只生产不消费可不配)
+  # Consumer configuration (optional; omit if this service only produces messages)
   consumer:
-    # 消费者组名
+    # Consumer group name
     group: my-consumer-group
 
 spring:
   rabbitmq:
-    host: localhost      # RabbitMQ 服务器地址
-    port: 5672           # 端口 (非管理界面端口)
-    username: admin      # 用户名
-    password: admin123   # 密码
-    virtual-host: /      # 虚拟主机
-    # 开启发送端确认机制 (生产环境建议开启)
+    host: localhost      # RabbitMQ server host
+    port: 5672           # Port (AMQP port, not management UI port)
+    username: admin      # Username
+    password: admin123   # Password
+    virtual-host: /      # Virtual host
+    # Enable publisher confirms (recommended in production)
     publisher-confirm-type: correlated
     publisher-returns: true
     template:
@@ -52,16 +52,16 @@ spring:
       spec: "maximumSize=500,expireAfterWrite=60s"
   data:
     redis:
-      host: localhost  # Redis地址
-      port: 6379       # 端口
-      database: 0      # 数据库索引
-      timeout: 10000ms # 连接超时时间
+      host: localhost  # Redis host
+      port: 6379       # Port
+      database: 0      # Database index
+      timeout: 10000ms # Connection timeout
       lettuce:
         pool:
-          max-active: 8   # 最大连接数
-          max-idle: 8     # 最大空闲连接
-          min-idle: 0     # 最小空闲连接
-          max-wait: -1ms  # 连接等待时间
+          max-active: 8   # Max active connections
+          max-idle: 8     # Max idle connections
+          min-idle: 0     # Min idle connections
+          max-wait: -1ms  # Max wait time for a connection
   mongodb:
 #    uri: mongodb://admin:123456@localhost:27017/admin?authSource=admin&authMechanism=SCRAM-SHA-256
     host: localhost
@@ -70,41 +70,41 @@ spring:
     username: admin
     password: 123456
     authentication-database: admin
-  # Kafka 核心配置
+  # Core Kafka configuration
   kafka:
-    # 连接地址（单节点 KRaft Kafka 的端口 9092）
+    # Bootstrap server address (single-node KRaft Kafka on port 9092)
     bootstrap-servers: 127.0.0.1:9092
-    # 生产者配置
+    # Producer configuration
     producer:
-      # 消息键序列化方式
+      # Message key serializer
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
-      # 消息值序列化方式（字符串）
+      # Message value serializer (String)
       value-serializer: org.apache.kafka.common.serialization.StringSerializer
-      # 重试次数（失败自动重试）
+      # Retry count (automatic retry on failure)
       retries: 1
-      # 批量发送大小（默认16384字节）
+      # Batch size in bytes (default: 16384)
       batch-size: 16384
-      # 缓冲区大小
+      # Buffer memory size
       buffer-memory: 33554432
-    # 消费者配置
+    # Consumer configuration
     consumer:
-      # 消费组 ID（必须指定，同一组内消费者负载均衡）
+      # Consumer group ID (required; consumers in the same group share load)
       group-id: springboot-kafka-group
-      # 自动提交偏移量（新手推荐开启）
+      # Enable auto-commit of offsets (recommended for beginners)
       enable-auto-commit: true
-      # 自动提交间隔
+      # Auto-commit interval
       auto-commit-interval: 1000
-      # 消息键反序列化方式
+      # Message key deserializer
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
-      # 消息值反序列化方式
+      # Message value deserializer
       value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
-      # 消费起始位置（earliest：从头消费，latest：消费最新）
+      # Offset reset policy (earliest: from beginning, latest: from latest)
       auto-offset-reset: earliest
-    # 监听配置（消费者监听注解相关）
+    # Listener configuration (for @KafkaListener)
     listener:
-      # 并发消费线程数（单节点设1即可）
+      # Concurrent consumer threads (1 is sufficient for a single node)
       concurrency: 1
-      # 批量消费模式（默认单条）
+      # Consumption mode (default: single record)
       type: single
 
 

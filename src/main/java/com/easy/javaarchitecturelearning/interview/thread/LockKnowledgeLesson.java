@@ -1,13 +1,13 @@
 package com.easy.javaarchitecturelearning.interview.thread;
 /**
- * Lock Knowledge：
+ * Lock Knowledge:
  *
  *
  * */
 public class LockKnowledgeLesson {
-    // synchronized修饰实例方法，锁是当前SyncDemo的实例（this）
+    // synchronized on an instance method locks on the current instance (this)
     public synchronized void instanceSyncMethod() {
-        // 同步代码逻辑：比如操作实例变量
+        // Synchronized logic, e.g., operating on instance variables
         System.out.println("实例同步方法，当前线程：" + Thread.currentThread().getName());
         try {
             Thread.sleep(1000);
@@ -16,7 +16,7 @@ public class LockKnowledgeLesson {
         }
     }
 
-    // synchronized修饰静态方法，锁是SyncDemo.class（类锁）
+    // synchronized on a static method locks on the class object (LockKnowledgeLesson.class)
     public static synchronized void staticSyncMethod() {
         System.out.println("静态同步方法，当前线程：" + Thread.currentThread().getName());
         try {
@@ -31,23 +31,23 @@ public class LockKnowledgeLesson {
         LockKnowledgeLesson demo1 = new LockKnowledgeLesson();
         LockKnowledgeLesson demo2 = new LockKnowledgeLesson();
 
-        // 线程1执行demo1的实例同步方法
+        // Thread 1 executes demo1's synchronized instance method
         new Thread(() -> demo1.instanceSyncMethod(), "线程1").start();
-        // 线程2执行demo2的实例同步方法（和demo1的锁无关，可同时执行）
+        // Thread 2 executes demo2's synchronized instance method (independent of demo1's lock, can run concurrently)
         new Thread(() -> demo2.instanceSyncMethod(), "线程2").start();
 
         System.out.println(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
 
-        // 两个线程执行同一个静态同步方法，会串行执行（共享类锁）
+        // Both threads execute the same static synchronized method, running serially (sharing the class lock)
         new Thread(LockKnowledgeLesson::staticSyncMethod, "线程101").start();
         new Thread(LockKnowledgeLesson::staticSyncMethod, "线程202").start();
     }
 }
 /**
- * Java死锁条件：
- *   1.互斥
- *   2.持有并等待
- *   3.不可剥夺
- *   4.循环等待
+ * Conditions for deadlock in Java:
+ *   1. Mutual exclusion
+ *   2. Hold and wait
+ *   3. No preemption
+ *   4. Circular wait
  *
  * */

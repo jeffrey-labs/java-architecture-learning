@@ -1,18 +1,18 @@
-// # 本地无密码连接（默认端口27017）
+// # Local passwordless connection (default port 27017)
 // mongosh
 
 db
 
-// -- 查看版本
+// -- Check version
 version()
 
-// -- 查看所有数据库（仅显示有数据的库）
+// -- List all databases (only shows databases with data)
 show collections
 
-// -- 使用某个集合
+// -- Switch to a database/collection
 use mongo
 
-// -- 创建集合
+// -- Create collection
 db.createCollection("admin")
 db.admin.insertOne({name:"张三", age:25})
 db.admin.insertOne({name:"李四", age:25})
@@ -21,22 +21,22 @@ db.admin.findOne({name:"李四"})
 
 db.createCollection("test")
 
-// -- 查询数据操作
+// -- Query data operations
 db.admin.find()
 db.test.find()
 
-// 插入语句
+// Insert statement
 db.test.insertOne({id:1, name:"测试", age:22, address:"shanghai",info:{id:1, name:"jeff", age:18}})
 
 
-// 按照条件 查询条件
+// Conditional query
 db.test.find({age:{$gt:20}}, {name:1, age:1, _id:0})
 
 
-// 统计匹配文档数
+// Count matching documents
 db.test.countDocuments({address:"shanghai"})
 
-// 插入多条数据
+// Insert multiple documents
 db.test.insertMany([
     {id:2, name:"测试2", age:22, address:"shanghai",info:{id:2, name:"test", age:20}},
     {id:3, name:"测试3", age:33, address:"shanghai",info:{id:3, name:"tom", age:19}},
@@ -47,25 +47,25 @@ db.test.find()
 
 db.test.updateOne({id:1, name: "赵六"})
 
-// 修改数据
+// Update document
 db.test.updateOne({id:1}, {$set:{age:28}})
 
-// 修改多条数据 +1
+// Update multiple documents (+1)
 db.test.updateMany({id:1}, {$inc:{age:1}})
 
-// 替换单条文档（全量替换
+// Replace a single document (full replacement)
 db.test.replaceOne({name:"张三"}, {name:"张三", age:26, gender:"male"})
 
 
 
-// 删除某条数据
+// Delete a single document
 db.test.deleteOne({id: 5})
 db.test.find()
 
-// 根据条件查询数据
+// Delete documents by condition
 db.test.deleteMany({age:{$lt:18}})
 
-// 兼容旧版本删除（默认批量，加 {justOne:true} 单条）
+// Legacy-compatible delete (batch by default; add {justOne:true} for single document)
 db.test.remove({name:"测试4"}, {justOne:true})
 
 
@@ -74,10 +74,10 @@ db.createCollection('user')
 
 db.user.find()
 
-// 切换到测试数据库（可替换为你的业务库）
+// Switch to test database (replace with your application database)
 // use test_db;
 
-// 插入测试用户数据（包含age、createTime等字段）
+// Insert test user data (including age, createTime, etc.)
 db.user.insertOne({name: "张三", age: 25, createTime: ISODate("2026-02-02T09:00:00Z")})
 
 // createTime: ISODate("2026-02-02T09:00:00Z")
@@ -92,16 +92,16 @@ db.user.insertMany([
     {name: "周九", age: 25,  createTime: ISODate("2026-02-02T01:00:00Z")}
 ])
 
-// 查询操作
+// Query operation
 // age: -1,
 db.user.find()
     .sort({ createTime: -1})
-    .limit(7);  // 直接取3条，无需skip
+    .limit(7);  // Fetch directly without skip
 
-// 创建索引
+// Create index
 db.user.createIndex({age: -1, createTime: -1});
 
-// 查询索引
+// List indexes
 db.user.getIndexes();
 
 

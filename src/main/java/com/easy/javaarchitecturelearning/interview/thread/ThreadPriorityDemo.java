@@ -1,21 +1,21 @@
 package com.easy.javaarchitecturelearning.interview.thread;
 /**
- * Java线程优先级：
- *  Java 线程支持设置优先级，范围为 1~10，默认优先级是 5（主线程），子线程继承父线程优先级
- *  Java默认优先级5是主线程
+ * Java Thread Priority:
+ *  Java threads support priority levels from 1 to 10; the default priority is 5 (main thread), and child threads inherit their parent's priority
+ *  Java's default priority of 5 is used by the main thread
  *
  * */
 public class ThreadPriorityDemo {
     public static void main(String[] args) {
-        // 1. 查看主线程默认优先级
-        System.out.println("主线程默认优先级：" + Thread.currentThread().getPriority()); // 输出 5
+        // 1. Check the main thread's default priority
+        System.out.println("主线程默认优先级：" + Thread.currentThread().getPriority()); // Outputs 5
 
-        // 2. 创建3个不同优先级的线程
+        // 2. Create 3 threads with different priorities
         Thread threadA = new Thread(() -> {
             for (int i = 0; i < 5; i++) {
                 System.out.println(Thread.currentThread().getName() + " 执行，优先级：" + Thread.currentThread().getPriority());
                 try {
-                    Thread.sleep(100); // 短暂休眠，让调度效果更明显
+                    Thread.sleep(100); // Short sleep to make scheduling differences more visible
                 } catch (InterruptedException e) {
                     Thread.currentThread().interrupt();
                 }
@@ -44,12 +44,12 @@ public class ThreadPriorityDemo {
             }
         }, "线程C（高优先级）");
 
-        // 3. 设置优先级
+        // 3. Set thread priorities
         threadA.setPriority(Thread.MIN_PRIORITY); // 1
-        threadB.setPriority(Thread.NORM_PRIORITY); // 5（默认，可不设置）
+        threadB.setPriority(Thread.NORM_PRIORITY); // 5 (default, optional)
         threadC.setPriority(Thread.MAX_PRIORITY); // 10
 
-        // 4. 启动线程
+        // 4. Start threads
         threadA.start();
         threadB.start();
         threadC.start();

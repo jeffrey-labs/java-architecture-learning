@@ -16,11 +16,11 @@ public class RestTemplateConfig {
     public RestTemplate restTemplate(){
 
         /*
-         * 连接超时： 依赖操作系统 TCP 超时（通常 60~120 秒）
-         * 读取超时： 永久堵塞
+         * Connection timeout: depends on OS TCP timeout (typically 60~120 seconds)
+         * Read timeout: blocks indefinitely
          * */
 
-        // 1. 创建 HttpClient 连接管理器（可选：配置连接池）
+        // 1. Create HttpClient connection manager (optional: configure connection pool)
         PoolingHttpClientConnectionManager connectionManager =
                 new PoolingHttpClientConnectionManager();
         connectionManager.setMaxTotal(100);
@@ -34,7 +34,7 @@ public class RestTemplateConfig {
                 new HttpComponentsClientHttpRequestFactory(httpClient);
 
         factory.setConnectionRequestTimeout(5000);
-        factory.setReadTimeout(10000);  // 读取超时：10秒
+        factory.setReadTimeout(10000);  // Read timeout: 10 seconds
 
         return new RestTemplate();
     }

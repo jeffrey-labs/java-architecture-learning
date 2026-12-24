@@ -20,16 +20,16 @@ public class ProductServiceWithBloomFilter {
     private static final long NULL_VALUE_EXPIRE_TIME = 5;
 
     /**
-     * 查询商品（布隆过滤器 + 空值缓存）
+     * Queries a product using a Bloom filter and null-value caching.
      */
     public String getProductById(Long productId) {
-        // 1. 布隆过滤器前置拦截：判断ID是否可能存在
+        // 1. Pre-check with Bloom filter: determine whether the ID might exist
         if (!productIdBloomFilter.mightContain(productId)) {
             log.info("布隆过滤器拦截：ID不存在，productId={}", productId);
             return null;
         }
 
-        // 2. 布隆过滤器通过，走空值缓存流程（同方案1）
+        // 2. Bloom filter passed; proceed with null-value caching flow (same as Solution 1)
         String cacheKey = "product:" + productId;
         Object cacheValue = redisCacheUtil.getCache(cacheKey);
         if (cacheValue != null) {
@@ -41,11 +41,11 @@ public class ProductServiceWithBloomFilter {
             return (String) cacheValue;
         }
 
-        // 3. 查数据库
+        // 3. Query database
         log.info("缓存未命中，查询数据库，productId={}", productId);
         String productInfo = queryProductFromDB(productId);
 
-        // 4. 处理结果（空值缓存）
+        // 4. Handle result (null-value caching)
         if (productInfo == null) {
             redisCacheUtil.setCache(cacheKey, "", NULL_VALUE_EXPIRE_TIME, TimeUnit.MINUTES);
             log.info("数据库无数据，存入空值缓存，productId={}", productId);
@@ -58,7 +58,7 @@ public class ProductServiceWithBloomFilter {
     }
 
     /**
-     * 模拟数据库查询
+     * Simulates a database query.
      */
     private String queryProductFromDB(Long productId) {
         if (productId >= 1001 && productId <= 1100) {

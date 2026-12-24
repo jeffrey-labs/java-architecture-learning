@@ -12,17 +12,17 @@ public class RedisCacheUtil {
     @Resource
     private RedisTemplate<String, Object> redisTemplate;
 
-    // 设置缓存（带过期时间）
+    // Set cache entry with expiration time
     public void setCache(String key, Object value, long timeout, TimeUnit unit) {
         redisTemplate.opsForValue().set(key, value, timeout, unit);
     }
 
-    // 获取缓存
+    // Get cache entry
     public Object getCache(String key) {
         return redisTemplate.opsForValue().get(key);
     }
 
-    // 判断缓存是否存在
+    // Check whether cache entry exists
     public boolean exists(String key) {
         return Boolean.TRUE.equals(redisTemplate.hasKey(key));
     }

@@ -18,7 +18,7 @@ public class instanceofLesson {
 //        Integer result  = new Integer(1);
 //        System.out.println(result instanceof  Object);
 
-        String str  = new String("str value");//强引用
+        String str  = new String("str value");// Strong reference
         System.out.println(str);
 
         WeakReference<String> weakReference = new WeakReference<>("weakreference test");

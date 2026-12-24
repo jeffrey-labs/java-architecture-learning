@@ -11,22 +11,22 @@ public class Java11_Test01 {
 
         long start  =  System.currentTimeMillis();
         System.out.println("start time: " + start);
-        // 创建客户端
+        // Create client
         HttpClient client = HttpClient.newHttpClient();
 
-        // 构建请求
+        // Build request
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create("https://httpbin.org/get"))
                 .header("User-Agent", "Java11")
                 .GET()
                 .build();
 
-        // 同步发送
+        // Synchronous send
         HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
         System.out.println(response.body());
         System.out.println("同步时间：" + (System.currentTimeMillis() -start));
 
-        // 异步发送
+        // Asynchronous send
         client.sendAsync(request, HttpResponse.BodyHandlers.ofString())
                 .thenApply(HttpResponse::body)
                 .thenAccept(System.out::println)

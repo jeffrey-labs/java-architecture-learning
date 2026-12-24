@@ -33,7 +33,7 @@ public class JavaCollectionsLesson {
 
     /**
      *
-     * **********************************************************Java Map集合学习 ******************************************************************************
+     * **********************************************************Java Map Collection Learning ******************************************************************************
      * */
 
     public HashMap<Integer, String> learnHashMap(){
@@ -49,12 +49,12 @@ public class JavaCollectionsLesson {
     public TreeMap<String,String> learnTreeMap(){
         TreeMap<String,String> treeMap = new TreeMap<>();
         treeMap.putAll(Map.of("python构建工具","conda,uv,pip","python常用版本","python3.11, python3.13"
-//                "python常用版本","python3.11, python3.13"
-//        ,"python常用版本","python3.11, python3.13"
-//        ,"python常用版本","python3.11, python3.13"
-//        ,"python常用版本","python3.11, python3.13"
+//                "common python versions","python3.11, python3.13"
+//        ,"common python versions","python3.11, python3.13"
+//        ,"common python versions","python3.11, python3.13"
+//        ,"common python versions","python3.11, python3.13"
         ));
-//        treeMap.subMap("python构建工具","python常用版本");
+//        treeMap.subMap("python build tools","common python versions");
         return treeMap;
     }
     public LinkedHashMap<Integer, String> learnLinkedHashMap(){
@@ -70,7 +70,7 @@ public class JavaCollectionsLesson {
 
     /**
      *
-     * **********************************************************Java List集合学习 ******************************************************************************
+     * **********************************************************Java List Collection Learning ******************************************************************************
      * */
 
     /**
@@ -103,10 +103,10 @@ public class JavaCollectionsLesson {
     }
     /**
      *
-     * **********************************************************Java Set集合学习 ******************************************************************************
+     * **********************************************************Java Set Collection Learning ******************************************************************************
      * */
     /**
-     * HashSet无序
+     * HashSet: unordered
      * */
     public HashSet<String> learnHashset(){
         HashSet<String> hashSet = new HashSet<>();
@@ -120,7 +120,7 @@ public class JavaCollectionsLesson {
         return hashSet;
     }
     /**
-     * LinkedHashSet 有序
+     * LinkedHashSet: ordered
      * */
     public LinkedHashSet<String> learnLinkedHashSet(){
         LinkedHashSet linkedHashSet = new LinkedHashSet();
@@ -133,7 +133,7 @@ public class JavaCollectionsLesson {
         return linkedHashSet;
     }
     /**
-     * treeSet 排序： 可排序（按元素的自然规则排序，如 a-z、1-9）。
+     * TreeSet sorting: sortable (ordered by natural ordering of elements, e.g., a-z, 1-9).
      * */
     public TreeSet<String> learnTreeSet(){
         TreeSet<String> treeSet = new TreeSet<>();

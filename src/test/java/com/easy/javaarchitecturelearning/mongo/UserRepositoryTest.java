@@ -19,7 +19,7 @@ public class UserRepositoryTest {
     @Autowired
     private UserRepository userRepository;
 
-    // 新增用户
+    // Create user
     @Test
     public void testSave() {
         User user = new User();
@@ -28,29 +28,29 @@ public class UserRepositoryTest {
         user.setGender("男");
         user.setHobbies(Arrays.asList("篮球", "游戏"));
         user.setCreateTime(new Date());
-        // 保存（新增/更新，有id则更新，无则新增）
+        // Save (insert or update: updates if id exists, inserts otherwise)
         User saveUser = userRepository.save(user);
         System.out.println("新增用户ID：" + saveUser.getId());
     }
 
-    // 查询单个用户（按ID）
+    // Query single user by ID
     @Test
     public void testFindById() {
-        Optional<User> userOptional = userRepository.findById("65c8a7b2e8e4b83a7c9d1234"); // 替换为实际ID
+        Optional<User> userOptional = userRepository.findById("65c8a7b2e8e4b83a7c9d1234"); // Replace with actual ID
         userOptional.ifPresent(user -> System.out.println("查询到用户：" + user));
     }
 
-    // 自定义查询（按年龄）
+    // Custom query by age
     @Test
     public void testFindByAge() {
         List<User> userList = userRepository.findByAge(25);
         System.out.println("年龄25的用户：" + userList);
     }
 
-    // 删除用户（按ID）
+    // Delete user by ID
 //    @Test
     public void testDelete() {
-        userRepository.deleteById("65c8a7b2e8e4b83a7c9d1234"); // 替换为实际ID
+        userRepository.deleteById("65c8a7b2e8e4b83a7c9d1234"); // Replace with actual ID
         System.out.println("删除成功");
     }
 }

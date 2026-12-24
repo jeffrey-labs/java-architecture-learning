@@ -1,17 +1,17 @@
 package com.easy.javaarchitecturelearning.interview.thread;
 
 /***
- *  Java：
- *      wait notify，notifyAll区别:
- *          对象级别的锁：wait，notifgy，notifyall
- *          wait & nitify 同步块中使用
+ *  Java:
+ *      Differences between wait, notify, and notifyAll:
+ *          Object-level locks: wait, notify, notifyAll
+ *          wait & notify must be used inside a synchronized block
  *
- * 什么是线程安全？
- *      1.不可变 2.绝对线程安全 3.相对线程安全 4，线程非安全
+ * What is thread safety?
+ *      1. Immutable 2. Absolutely thread-safe 3. Relatively thread-safe 4. Not thread-safe
  *
- * Synchronized vs ReentrantLock区别：
- *      Synchronized：代码块 JVM实现
- *      ReentrantLock lock和unlick 配合 try catch finally完成
+ * Differences between synchronized and ReentrantLock:
+ *      synchronized: code block / method, implemented by the JVM
+ *      ReentrantLock: lock and unlock used together with try-catch-finally
  *
  *
  *

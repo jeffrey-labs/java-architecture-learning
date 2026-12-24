@@ -22,6 +22,6 @@ public class ThreadController {
         CompletableFuture<HttpResponse<String>> future = client.sendAsync(null, HttpResponse.BodyHandlers.ofString());
         future.thenAccept(resp -> {
             System.out.println("Async status: " + resp.statusCode());
-        }).join(); // 或 handle exceptionally
+        }).join(); // or handle exceptionally
     }
 }
