@@ -1,9 +1,11 @@
 package com.easy.javaarchitecturelearning.mq.rabbitmq;
 
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 
 @Component
+@ConditionalOnProperty(name = "app.mq.rabbitmq.enabled", havingValue = "true")
 public class HelloConsumer {
 
     /**

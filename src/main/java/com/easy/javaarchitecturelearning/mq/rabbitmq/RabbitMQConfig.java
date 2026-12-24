@@ -1,10 +1,12 @@
 package com.easy.javaarchitecturelearning.mq.rabbitmq;
 
 import org.springframework.amqp.core.*;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
+@ConditionalOnProperty(name = "app.mq.rabbitmq.enabled", havingValue = "true")
 public class RabbitMQConfig {
 
     // 定义队列名称、交换机名称、路由Key

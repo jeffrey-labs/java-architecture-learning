@@ -2,6 +2,7 @@ package com.easy.javaarchitecturelearning.mq.kafka;
 
 
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Component;
 
@@ -9,6 +10,7 @@ import org.springframework.stereotype.Component;
  * Kafka 消费者
  */
 @Component
+@ConditionalOnProperty(name = "app.mq.kafka.enabled", havingValue = "true")
 @Slf4j // 日志注解
 public class KafkaConsumer {
 

@@ -5,12 +5,14 @@ import org.apache.rocketmq.spring.annotation.ConsumeMode;
 import org.apache.rocketmq.spring.annotation.MessageModel;
 import org.apache.rocketmq.spring.annotation.RocketMQMessageListener;
 import org.apache.rocketmq.spring.core.RocketMQListener;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 
 /**
  * RocketMQ 消费者（集群模式：默认，同组消费者分摊消息）
  */
 @Component
+@ConditionalOnProperty(name = "app.mq.rocketmq.enabled", havingValue = "true")
 @Slf4j
 // 监听 Topic + Tag（* 表示所有Tag，demo-tag 表示指定Tag）
 @RocketMQMessageListener(

@@ -1,6 +1,16 @@
 server:
   port: 8081
 
+# 本地按需启用消息队列开关（需要联调对应中间件时改为 true）
+app:
+  mq:
+    rocketmq:
+      enabled: false
+    kafka:
+      enabled: false
+    rabbitmq:
+      enabled: false
+
 rocketmq:
   # NameServer 地址 (必填)
   name-server: 127.0.0.1:9876
