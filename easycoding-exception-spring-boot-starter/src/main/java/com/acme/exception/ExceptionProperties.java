@@ -3,38 +3,38 @@ package com.acme.exception;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 /**
- * 全局异常处理器的开关与配置项。
+ * Switches and configuration properties for the global exception handler.
  */
 @ConfigurationProperties(prefix = "easycoding.exception")
 public class ExceptionProperties {
 
     /**
-     * 是否启用全局异常处理器，默认开启。
+     * Whether to enable the global exception handler (default: true).
      */
     private boolean enabled = true;
 
     /**
-     * 是否在错误响应中返回异常详情（生产环境建议关闭）。
+     * Whether to include exception details in error responses (recommended: false in production).
      */
     private boolean includeDetail = false;
 
     /**
-     * 是否在错误响应中返回完整堆栈（仅建议开发/测试环境开启）。
+     * Whether to include full stack traces in error responses (recommended for dev/test only).
      */
     private boolean includeStacktrace = false;
 
     /**
-     * 是否记录业务异常日志（WARN 级别），默认开启。
+     * Whether to log business exceptions at WARN level (default: true).
      */
     private boolean logBizException = true;
 
     /**
-     * 未捕获系统异常的默认错误码。
+     * Default error code for uncaught system exceptions.
      */
     private String defaultErrorCode = "INTERNAL_ERROR";
 
     /**
-     * 未捕获系统异常的默认提示文案。
+     * Default error message for uncaught system exceptions.
      */
     private String defaultErrorMessage = "系统繁忙，请稍后重试";
 

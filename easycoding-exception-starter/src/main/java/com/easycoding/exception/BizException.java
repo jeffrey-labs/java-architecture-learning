@@ -1,16 +1,19 @@
 package com.easycoding.exception;
 
-public class BizException extends RuntimeException {
-    private final String code;
+/**
+ * Legacy business exception kept for backward compatibility; prefer {@link BusinessException} for new code.
+ */
+@Deprecated
+public class BizException extends BusinessException {
     public BizException(ErrorCode errorCode) {
-        super(errorCode.getMessage());
-        this.code = errorCode.getCode();
+        super(errorCode);
     }
+
+    public BizException(ErrorCode errorCode, String message) {
+        super(errorCode, message);
+    }
+
     public BizException(String code, String message) {
-        super(message);
-        this.code = code;
-    }
-    public String getCode() {
-        return code;
+        super(code, message);
     }
 }

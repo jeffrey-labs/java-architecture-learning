@@ -1,0 +1,57 @@
+{
+  "groups": [
+    {
+      "name": "easycoding.exception",
+      "type": "com.acme.exception.ExceptionProperties",
+      "sourceType": "com.acme.exception.ExceptionProperties"
+    }
+  ],
+  "properties": [
+    {
+      "name": "easycoding.exception.default-error-code",
+      "type": "java.lang.String",
+      "description": "Default error code for uncaught system exceptions.",
+      "sourceType": "com.acme.exception.ExceptionProperties",
+      "defaultValue": "INTERNAL_ERROR"
+    },
+    {
+      "name": "easycoding.exception.default-error-message",
+      "type": "java.lang.String",
+      "description": "Default error message for uncaught system exceptions.",
+      "sourceType": "com.acme.exception.ExceptionProperties",
+      "defaultValue": "系统繁忙，请稍后重试"
+    },
+    {
+      "name": "easycoding.exception.enabled",
+      "type": "java.lang.Boolean",
+      "description": "Whether to enable the global exception handler (default: true).",
+      "sourceType": "com.acme.exception.ExceptionProperties",
+      "defaultValue": true
+    },
+    {
+      "name": "easycoding.exception.include-detail",
+      "type": "java.lang.Boolean",
+      "description": "Whether to include exception details in error responses (recommended: false in production).",
+      "sourceType": "com.acme.exception.ExceptionProperties",
+      "defaultValue": false
+    },
+    {
+      "name": "easycoding.exception.include-stacktrace",
+      "type": "java.lang.Boolean",
+      "description": "Whether to include full stack traces in error responses (recommended for dev\/test only).",
+      "sourceType": "com.acme.exception.ExceptionProperties",
+      "defaultValue": false
+    },
+    {
+      "name": "easycoding.exception.log-biz-exception",
+      "type": "java.lang.Boolean",
+      "description": "Whether to log business exceptions at WARN level (default: true).",
+      "sourceType": "com.acme.exception.ExceptionProperties",
+      "defaultValue": true
+    }
+  ],
+  "hints": [],
+  "ignored": {
+    "properties": []
+  }
+}

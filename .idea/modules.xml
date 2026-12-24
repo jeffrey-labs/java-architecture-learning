@@ -3,11 +3,10 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/com.easy.java-architecture-learning.main.iml" filepath="$PROJECT_DIR$/.idea/modules/com.easy.java-architecture-learning.main.iml" />
-      <module fileurl="file://$PROJECT_DIR$/.idea/modules/com.easy.java-architecture-learning.test.iml" filepath="$PROJECT_DIR$/.idea/modules/com.easy.java-architecture-learning.test.iml" />
       <module fileurl="file://$PROJECT_DIR$/java-architecture-gradle/java-architecture-gradle.iml" filepath="$PROJECT_DIR$/java-architecture-gradle/java-architecture-gradle.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/java-architecture-gradle.main.iml" filepath="$PROJECT_DIR$/.idea/modules/java-architecture-gradle.main.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/java-architecture-gradle.test.iml" filepath="$PROJECT_DIR$/.idea/modules/java-architecture-gradle.test.iml" />
-      <module fileurl="file://$PROJECT_DIR$/.idea/modules/easycoding-exception-spring-boot-starter/java-architecture-learning.easycoding-exception-spring-boot-starter.main.iml" filepath="$PROJECT_DIR$/.idea/modules/easycoding-exception-spring-boot-starter/java-architecture-learning.easycoding-exception-spring-boot-starter.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/easycoding-exception-starter/java-architecture-learning.easycoding-exception-starter.main.iml" filepath="$PROJECT_DIR$/.idea/modules/easycoding-exception-starter/java-architecture-learning.easycoding-exception-starter.main.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/java-architecture-learning.main.iml" filepath="$PROJECT_DIR$/.idea/modules/java-architecture-learning.main.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/java-architecture-learning.test.iml" filepath="$PROJECT_DIR$/.idea/modules/java-architecture-learning.test.iml" />
       <module fileurl="file://$PROJECT_DIR$/java-architecture-maven/java-architecture-maven.iml" filepath="$PROJECT_DIR$/java-architecture-maven/java-architecture-maven.iml" />

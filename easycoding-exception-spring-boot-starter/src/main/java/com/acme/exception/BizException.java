@@ -3,7 +3,7 @@ package com.acme.exception;
 import java.util.Objects;
 
 /**
- * 统一业务异常。
+ * Unified business exception.
  */
 public class BizException extends RuntimeException {
 

@@ -20,7 +20,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * 全局异常兜底处理器。
+ * Global fallback exception handler.
  */
 @RestControllerAdvice
 public class GlobalExceptionHandler {

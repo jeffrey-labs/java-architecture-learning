@@ -33,11 +33,11 @@ public class OrderController {
     @GetMapping("/{id}")
     public Order getOrder(@PathVariable Long id) {
         if (id <= 0) {
-            // 使用默认提示文案
+            // Use the default error message
             throw new BizException(OrderErrorCode.ORDER_NOT_FOUND);
         }
-        // 也可覆盖提示文案
-        // throw new BizException(OrderErrorCode.STOCK_NOT_ENOUGH, "商品 SKU-1001 库存不足");
+        // Or override the default error message
+        // throw new BizException(OrderErrorCode.STOCK_NOT_ENOUGH, "Insufficient stock for SKU-1001");
         return new Order();
     }
 }

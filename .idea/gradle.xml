@@ -9,6 +9,7 @@
           <set>
             <option value="$PROJECT_DIR$" />
             <option value="$PROJECT_DIR$/easycoding-exception-spring-boot-starter" />
+            <option value="$PROJECT_DIR$/easycoding-exception-starter" />
           </set>
         </option>
       </GradleProjectSettings>

@@ -1,0 +1,49 @@
+{
+  "groups": [
+    {
+      "name": "easycoding.exception",
+      "type": "com.easycoding.exception.ExceptionProperties",
+      "sourceType": "com.easycoding.exception.ExceptionProperties"
+    }
+  ],
+  "properties": [
+    {
+      "name": "easycoding.exception.default-locale",
+      "type": "java.lang.String",
+      "description": "请求未指定语言时的默认 Locale，支持如 zh-CN \/ en \/ ja",
+      "sourceType": "com.easycoding.exception.ExceptionProperties",
+      "defaultValue": "zh-CN"
+    },
+    {
+      "name": "easycoding.exception.default-system-message",
+      "type": "java.lang.String",
+      "description": "系统异常脱敏时的兜底默认提示文案（当 i18n 资源包未命中时使用）",
+      "sourceType": "com.easycoding.exception.ExceptionProperties",
+      "defaultValue": "系统繁忙，请稍后重试"
+    },
+    {
+      "name": "easycoding.exception.enabled",
+      "type": "java.lang.Boolean",
+      "description": "是否启用全局异常处理，默认开启",
+      "sourceType": "com.easycoding.exception.ExceptionProperties",
+      "defaultValue": true
+    },
+    {
+      "name": "easycoding.exception.expose-internal-message",
+      "type": "java.lang.Boolean",
+      "description": "系统异常或未知异常时是否把原始错误信息返回（生产建议 false）",
+      "sourceType": "com.easycoding.exception.ExceptionProperties",
+      "defaultValue": false
+    },
+    {
+      "name": "easycoding.exception.message-basenames",
+      "type": "java.util.List<java.lang.String>",
+      "description": "额外的国际化资源文件 basename 列表（优先级高于 starter 内置资源）",
+      "sourceType": "com.easycoding.exception.ExceptionProperties"
+    }
+  ],
+  "hints": [],
+  "ignored": {
+    "properties": []
+  }
+}

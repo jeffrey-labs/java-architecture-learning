@@ -8,13 +8,37 @@
   ],
   "properties": [
     {
+      "name": "easycoding.exception.default-locale",
+      "type": "java.lang.String",
+      "description": "Default locale when the request does not specify a language (e.g., zh-CN, en, ja).",
+      "sourceType": "com.easycoding.exception.ExceptionProperties",
+      "defaultValue": "zh-CN"
+    },
+    {
+      "name": "easycoding.exception.default-system-message",
+      "type": "java.lang.String",
+      "description": "Fallback default message when masking system exceptions (used if no i18n bundle matches).",
+      "sourceType": "com.easycoding.exception.ExceptionProperties",
+      "defaultValue": "系统繁忙，请稍后重试"
+    },
+    {
       "name": "easycoding.exception.enabled",
       "type": "java.lang.Boolean",
-      "sourceType": "com.easycoding.exception.ExceptionProperties"
+      "description": "Whether to enable global exception handling (default: true).",
+      "sourceType": "com.easycoding.exception.ExceptionProperties",
+      "defaultValue": true
     },
     {
       "name": "easycoding.exception.expose-internal-message",
       "type": "java.lang.Boolean",
+      "description": "Whether to expose raw error messages for system or unknown exceptions (recommended: false in production).",
+      "sourceType": "com.easycoding.exception.ExceptionProperties",
+      "defaultValue": false
+    },
+    {
+      "name": "easycoding.exception.message-basenames",
+      "type": "java.util.List<java.lang.String>",
+      "description": "Additional i18n message bundle basenames (take precedence over the starter's built-in bundles).",
       "sourceType": "com.easycoding.exception.ExceptionProperties"
     }
   ],

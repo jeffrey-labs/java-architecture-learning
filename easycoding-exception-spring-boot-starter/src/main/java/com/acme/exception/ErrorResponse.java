@@ -8,7 +8,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * 统一错误返回体。
+ * Unified error response payload.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class ErrorResponse {

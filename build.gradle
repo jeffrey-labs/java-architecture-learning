@@ -27,7 +27,7 @@ tasks.withType(JavaExec).configureEach {
 }
 
 repositories {
-    mavenLocal()   // 放在 mavenCentral() 之前，优先读本地仓库
+    mavenLocal()   // Place before mavenCentral() to resolve local repository artifacts first
     mavenCentral()
 }
 
