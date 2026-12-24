@@ -116,3 +116,12 @@ management:
         include: beans
 
 # http://localhost:8081/actuator/beans
+
+easycoding:
+  exception:
+    enabled: true                  # 是否启用（默认 true）
+    include-detail: false          # 响应中是否附带异常详情（开发环境可设为 true）
+    include-stacktrace: false      # 响应中是否附带堆栈（仅建议本地调试开启）
+    log-biz-exception: true        # 是否记录业务异常 WARN 日志
+    default-error-code: INTERNAL_ERROR
+    default-error-message: 系统繁忙，请稍后重试
