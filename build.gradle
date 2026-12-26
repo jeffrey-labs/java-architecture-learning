@@ -37,8 +37,7 @@ dependencies {
     implementation 'org.apache.httpcomponents.client5:httpclient5'
     annotationProcessor 'org.projectlombok:lombok'
 
-    //customized refrence
-    implementation 'com.acme:easycoding-exception-spring-boot-starter:1.0.0-SNAPSHOT'
+    // customized reference
     implementation project(':easycoding-exception-starter')
     // Spring Data Redis (Redis client; version managed automatically by Spring Boot dependency management plugin)
     implementation 'org.springframework.boot:spring-boot-starter-data-redis'
