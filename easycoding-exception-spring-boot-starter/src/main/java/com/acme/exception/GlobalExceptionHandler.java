@@ -3,6 +3,9 @@ package com.acme.exception;
 import jakarta.servlet.http.HttpServletRequest;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
+import org.springframework.core.Ordered;
+import org.springframework.core.annotation.Order;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -23,6 +26,8 @@ import java.util.Map;
  * Global fallback exception handler.
  */
 @RestControllerAdvice
+@Order(Ordered.LOWEST_PRECEDENCE) // Lowest precedence so application-defined global exception handlers take priority
+@ConditionalOnMissingBean
 public class GlobalExceptionHandler {
 
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
