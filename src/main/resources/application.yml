@@ -120,8 +120,6 @@ management:
 easycoding:
   exception:
     enabled: true                  # Whether to enable global exception handling (default: true)
-    include-detail: false          # Whether to include exception details in responses (can be true in dev)
-    include-stacktrace: false      # Whether to include stack traces in responses (recommended for local debugging only)
-    log-biz-exception: true        # Whether to log business exceptions at WARN level
-    default-error-code: INTERNAL_ERROR
-    default-error-message: 系统繁忙，请稍后重试
+    expose-internal-message: false # Whether to expose raw error messages for system/unknown exceptions (false in prod)
+    default-system-message: 系统繁忙，请稍后重试
+    default-locale: zh-CN
